@@ -1,0 +1,52 @@
+extends ../layouts/app
+
+block content
+    .page-inner
+      .page-header
+        h3.fw-bold.mb-3 Category
+        ul.breadcrumbs.mb-3
+          li.nav-home
+            a(href='#')
+              i.icon-home
+          li.separator
+            i.icon-arrow-right
+          li.nav-item
+            a(href='#') Category
+          li.separator
+            i.icon-arrow-right
+          li.nav-item
+            a(href='#') Edit
+
+      .row
+        .col-md-12
+          .card
+            .card-header
+              .card-title Category Edit
+
+            .card-body
+               form(action=`/admin/category/update/${category.id}` method='post')
+                  .row
+                    .col-md-6.col-lg-6
+                      .form-group
+                        label(for='category_name') Category Name
+                        input#category_name.form-control(type='text' placeholder='Enter Category Name' name='name' value=`${old.name || category.name}`)
+                        if(errors.name)
+                          small.form-text.error-message= errors.name
+                    .col-md-6.col-lg-6
+                      .form-group
+                        label(for='category') Description
+                        textarea#category.form-control(placeholder='Enter Description' name='description')= old.description || category.description
+                    .col-md-6.col-lg-12
+                      .form-group
+                        label(for='name') Select Parent Category
+                        select#category_name.form-control(name = 'is_parent')
+                          option(value = "") select a parent
+                          each value in categories
+                            option(value = `${value._id}` selected=(category.is_parent && value._id.toString() === category.is_parent.toString()))=value.name 
+                        if(errors.is_parent)
+                          small.form-text.error-message= errors.is_parent
+
+                  .card-action
+                    button.btn.btn-primary(type='submit') Update
+                    | 
+                    a(class = 'btn btn-danger' href='/admin/category') Cancel

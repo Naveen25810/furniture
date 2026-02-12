@@ -1,0 +1,51 @@
+extends ../layouts/app
+
+block content
+  .container
+    .page-inner
+      .page-header
+        h3.fw-bold.mb-3 Category
+        ul.breadcrumbs.mb-3
+          li.nav-home
+            a(href='#')
+              i.icon-home
+          li.separator
+            i.icon-arrow-right
+          li.nav-item
+            a(href='#') Category
+          li.separator
+            i.icon-arrow-right
+          li.nav-item
+            a(href='#') List
+      .row
+        .col-md-12
+          .card
+            .card-header
+              .card-title Category List
+                .d-flex.align-items-center
+                  a(href = '/admin/category/create' class= 'btn btn-primary ms-auto d-flex.align-items-center') Create Category
+
+            .card-body
+
+              table.table.table-striped.mt-3
+                thead
+                  tr
+                    th(scope='col') #
+                    th(scope='col') Name
+                    th(scope='col') Parent Category
+                    th(scope='col') Description
+                    th(scope='col') Action
+                tbody
+                  each value in category
+                    tr
+                      td= value.id
+                      td= value.name
+                      td= value.is_parent ? value.is_parent.name:"-"
+                      td= value.description
+                      td
+                        a(href=`/admin/category/edit/${value.id}` class="btn btn-link btn-primary")
+                         i(class='fa fa-edit')
+                        a(href=`/admin/category/delete/${value.id}` class = 'btn btn-link btn-danger')
+                         .icon-preview
+                           i.fas.fa-trash-alt
+

@@ -1,0 +1,49 @@
+//- ===============================
+//- Flash Message Styles
+//- ===============================
+style.
+  .flash {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 16px;
+    margin-bottom: 15px;
+    border-radius: 6px;
+    font-weight: 500;
+    font-family: Arial, sans-serif;
+  }
+
+  .flash-error {
+    background: #ffe5e5;
+    color: #b30000;
+    border-left: 5px solid #ff4d4d;
+  }
+
+  .flash-success {
+    background: #e6fffa;
+    color: #006d5b;
+    border-left: 5px solid #00c9a7;
+  }
+
+  .flash .icon {
+    font-size: 18px;
+  }
+
+//- ===============================
+//- Error Flash Messages
+//- ===============================
+if errors && Object.keys(errors).length > 0
+  each error in Object.values(errors)
+    .flash.flash-error
+      span.icon ❌
+      span.message= error
+
+//- ===============================
+//- Success Flash Message
+//- ===============================
+if success && Object.keys(success).length > 0
+  p(style="color:red") SUCCESS IF BLOCK EXECUTED
+  each msg in Object.values(success)
+    .flash.flash-success
+      span.icon ✅
+      span.message= msg

@@ -1,0 +1,38 @@
+extends layouts/app
+block vars
+    - var bodyId = '';
+    - var bodyClass = 'user-register blog'
+block content
+    style. 
+        .error-message{
+            color : red;
+        }
+    
+    #wrapper-site
+    #content-wrapper.full-width
+    #main
+      .container
+        h1.text-center.title-page Log In
+        .login-form
+          form#customer-form(action='/login' method='post')
+            div
+              input(type='hidden' name='back' value='my-account')
+              .form-group.no-gutters
+                input.form-control(name='email' type='email' placeholder=' Email')
+                if(errors.email)
+                    small.form-text.error-message= errors.email
+              .form-group.no-gutters
+                .input-group.js-parent-focus
+                  input.form-control.js-child-focus.js-visible-password(name='password' type='password' value='' placeholder='Password')
+                if(errors.password)
+                    small.form-text.error-message= errors.password
+              .no-gutters.text-center
+                .forgot-password
+                  a(href='user-reset-password.html' rel='nofollow')
+                    | Forgot your password?
+            .clearfix
+              .text-center.no-gutters
+                input(type='hidden' name='submitLogin' value='1')
+                button.btn.btn-primary(data-link-action='sign-in' type='submit')
+                  | Sign in
+

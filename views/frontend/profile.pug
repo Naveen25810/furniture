@@ -1,0 +1,80 @@
+extends layouts/app
+
+block vars
+  - var bodyId = '';
+  - var bodyClass = 'user-acount user-wishlist blog';
+
+block content
+  // main content
+  .main-content
+    .wrap-banner
+     
+      .acount.head-acount
+        .container
+          #main
+            h1.title-page My Account
+
+            #block-history.content
+              table.std.table
+                tbody
+                  tr
+                    th.first_item First Name :
+                    td= user.first_name
+                  tr
+                    th.first_item Last Name :
+                    td= user.last_name
+                  tr
+                    th.first_item Address :
+                    - const addr = user.address[0];
+                    - const country = addr.country;
+                    - const state = addr.state;
+                    - const city = addr.city;
+                    - const pincode = addr.pincode;
+                    - const address = addr.address;
+                    - const fullAddress = `${address}, ${city}, ${state}, ${country} - ${pincode}`;
+                    td= fullAddress
+                  tr
+                    th.first_item City :
+                    td= city
+                  tr
+                    th.first_item Postal/Zip Code :
+                    td= pincode
+                  tr
+                    th.first_item Phone :
+                    td= user.phone
+                  tr
+                    th.first_item Country:
+                    td= country
+
+            button.btn.btn-primary(
+              data-link-action='sign-in'
+              type='submit'
+            ) View Address
+
+            .order
+              h4
+                | Order
+                span.detail History
+              
+                #wrapper-site
+
+              #block-history.block-center
+                table.std.table
+                  thead
+                    tr
+                      th.first_item Order Id
+                      th.item.mywishlist_first Total Amount
+                      th.item.mywishlist_second Created At
+                      th.item.mywishlist_second Order Status
+                      th.item.mywishlist_second Payment Status
+                  tbody
+                  each order in orders
+                   
+                      tr#wishlist_1
+                        td
+                          a(href='javascript:;' onclick="javascript:WishlistManage('block-order-detail', '1');")= order.order_id
+                        td.bold.align_center= order.total_amount
+                        td= new Date(order.createdAt).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' })
+
+                        td= order.order_status
+                        td= order.payment_status

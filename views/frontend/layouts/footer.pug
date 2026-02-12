@@ -1,0 +1,142 @@
+footer.footer-one
+  .inner-footer
+    .container
+      .footer-top.col-lg-12.col-xs-12
+        .row
+          // LEFT BLOCK
+          .tiva-html.col-lg-4.col-md-12.col-xs-12
+            .block
+              .block-content
+                p.logo-footer
+                  img(
+                    src="/img/home/logo.png"
+                    alt="img"
+                  )
+                p.content-logo
+                  | Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod tempor incididunt
+                  | ut labore et dolore magna aliqua. Ut enim ad minim
+
+            .block
+              .block-content
+                ul
+                  li: a(href="#") About Us
+                  li: a(href="#") Reasons to shop
+                  li: a(href="#") What our customers say
+                  li: a(href="#") Meet the team
+                  li: a(href="#") Contact our buyers
+
+            .block
+              .block-content
+                p.img-payment
+                  img.img-fluid(
+                    src="/img/home/payment-footer.png"
+                    alt="img"
+                  )
+
+          // CONTACT US
+          .tiva-html.col-lg-4.col-md-6
+            .block.m-top
+              .title-block Contact Us
+              .block-content
+                .contact-us
+                  .title-content
+                    i.fa.fa-home
+                    span Address :
+                  .content-contact.address-contact
+                    p 123 Suspendis matti, Visaosang Building VST District NY Accums, North American
+
+                .contact-us
+                  .title-content
+                    i.fa.fa-envelope
+                    span Email :
+                  .content-contact.mail-contact
+                    p support@domain.com
+
+                .contact-us
+                  .title-content
+                    i.fa.fa-phone
+                    span Hotline :
+                  .content-contact.phone-contact
+                    p +0012-345-67890
+
+                .contact-us
+                  .title-content
+                    i.fa.fa-clock-o
+                    span Opening Hours :
+                  .content-contact.hours-contact
+                    p Monday - Sunday / 08.00AM - 19.00
+                    span (Except Holidays)
+
+          // NEWSLETTER
+          .tiva-modules.col-lg-4.col-md-6
+            .block.m-top
+              .block-content
+                .title-block Newsletter
+                .sub-title
+                  | Sign up to our newsletter to get the latest articles, lookbooks,
+                  | voucher codes direct to your inbox
+
+                .block-newsletter
+                  form(method="post" action="#")
+                    .input-group
+                      input.form-control(
+                        type="text"
+                        name="email"
+                        placeholder="Enter Your Email"
+                      )
+                      span.input-group-btn
+                        button.effect-btn.btn.btn-secondary(type="submit")
+                          span Subscribe
+                    input(type="hidden" name="action" value="0")
+
+            .block.m-top1
+              .block-content
+                .social-content
+                  .title-block Follow us on
+                  #social-block
+                    ul.list-inline.mb-0
+                      li.list-inline-item: a(href="#" target="_blank") i.fa.fa-facebook
+                      li.list-inline-item: a(href="#" target="_blank") i.fa.fa-twitter
+                      li.list-inline-item: a(href="#" target="_blank") i.fa.fa-google
+                      li.list-inline-item: a(href="#" target="_blank") i.fa.fa-instagram
+
+            .block.m-top1
+              .block-content
+                .payment-content
+                  .title-block Payment accept
+                  .payment-image
+                    img.img-fluid(
+                      src="/img/home/payment.png"
+                      alt="img"
+                    )
+
+  // COPYRIGHT
+  #tiva-copyright
+    .container
+      .row
+        .col-lg-12.text-center
+          span
+            a(href="https://www.templateshub.net" target="_blank") Templates Hub
+
+// BACK TO TOP
+.back-to-top
+  a(href="#")
+    i.fa.fa-long-arrow-up
+
+// PAGE LOADER
+#page-preloader
+  .page-loading
+    each _ in [1,2,3,4,5]
+      .dot
+
+// JS FILES
+script(src="/libs/popper/popper.min.js")
+script(src="/libs/bootstrap/js/bootstrap.min.js")
+script(src="/libs/nivo-slider/js/jquery.nivo.slider.js")
+script(src="/libs/owl-carousel/owl.carousel.min.js")
+script(src="/libs/slider-range/js/tmpl.js")
+script(src="/libs/slider-range/js/jquery.dependClass-0.1.js")
+script(src="/libs/slider-range/js/draggable-0.1.js")
+script(src="/libs/slider-range/js/jquery.slider.js")
+script(src="/js/theme.js")
+script(src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js")

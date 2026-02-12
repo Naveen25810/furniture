@@ -1,0 +1,1124 @@
+extends layouts/app
+block content
+  .main-content
+    .wrap-banner
+      // menu category
+      .container.position
+        .section.menu-banner.d-xs-none
+          .tiva-verticalmenu.block
+            .box-content
+              .verticalmenu(role="navigation")
+                ul.menu.level1
+                  each value in category
+                    li.item.parent
+                      a.hasicon(title="SIDE TABLE", href="#")
+                        img(alt="img", src="img/home/table-lamp.png")
+                        | #{value.name}
+                      
+
+                  li.more.item Show More
+
+      // slide show
+      .section.banner
+        .tiva-slideshow-wrapper
+          #tiva-slideshow.nivoSlider
+            a(href="#")
+              img.img-responsive(
+                alt="Slideshow image"
+                title="#caption1"
+                src="img/home/home1-banner1.jpg"
+              )
+            a(href="#")
+              img.img-responsive(
+                alt="Slideshow image"
+                title="#caption2"
+                src="img/home/home1-banner2.jpg"
+              )
+            a(href="#")
+              img.img-responsive(
+                alt="Slideshow image"
+                title="#caption3"
+                src="img/home/home1-banner3.jpg"
+              )
+
+      // main
+      #wrapper-site
+        #content-wrapper.full-width
+          #main
+            section.page-home
+              .container
+                // delivery form
+                .section.policy-home.col-lg-12.col-xs-12
+                  .row
+                    .col-lg-4.col-md-4
+                      .block
+                        .block-content
+                          .policy-item
+                            .policy-content.iconpolicy1
+                              img(
+                                alt="img" 
+                                src="img/home/home1-policy.png"
+                                )
+                              .policy-name.mb-5 FREE DELIVERY FROM $ 250
+                              .policy-des Lorem ipsum dolor amet consectetur
+                    .tiva-html.col-lg-4.col-md-4
+                      .block
+                        .block-content
+                          .policy-item
+                            .policy-content.iconpolicy2
+                              img(
+                                alt="img" 
+                                src="img/home/home1-policy2.png"
+                                )
+                              .policy-name.mb-5 FREE INSTALLATION
+                              .policy-des Lorem ipsum dolor amet consectetur
+                    .tiva-html.col-lg-4.col-md-4
+                      .block
+                        .block-content
+                          .policy-item
+                            .policy-content.iconpolicy3
+                              img(
+                                alt="img" 
+                                src="img/home/home1-policy3.png"
+                                )
+                              .policy-name.mb-5 MONEY BACK GUARANTEED
+                              .policy-des Lorem ipsum dolor amet consectetur
+              // product living room
+              .section.living-room
+                .container
+                  .tiva-row-wrap.row
+                    .groupcategoriestab-vertical.col-md-12.col-xs-12
+                      .grouptab.row
+                        .categoriestab-right.col-lg-3.align-items-start.d-flex.flex-column.col-md-3.flex-3
+                          .block-title-content
+                            h2.title-block Living Room
+                          // <div class="btn dropdown-toggle toggle-cate-child-vertical hidden-md-up mr-auto">Select category</div>
+                          .cate-child-vertical
+                            ul.d-flex.align-items-start.flex-column
+                              li
+                                a(href="product-grid-sidebar-left.html") SIDE TABLE
+                              li
+                                a(href="product-grid-sidebar-left.html") FIREPLACE
+                              li
+                                a(href="product-grid-sidebar-left.html") FLOOR LAMP
+                              li
+                                a(href="product-grid-sidebar-left.html") OTTOMAN
+                              li
+                                a(href="product-grid-sidebar-left.html") ARMCHAIR
+                              li
+                                a(href="product-grid-sidebar-left.html") CUSHION
+                              li
+                                a(href="product-grid-sidebar-left.html") DRESSING TABLE
+                              li
+                                a(href="product-grid-sidebar-left.html") WALL CLOCK
+                              li
+                                a(href="product-grid-sidebar-left.html") BEDSIDE TABLE
+                              li
+                                a(href="product-grid-sidebar-left.html") PICTURE
+                              li
+                                a(href="product-grid-sidebar-left.html") WINDOW
+                              li.last.float-right
+                                a(href="product-grid-sidebar-left.html") View all
+                        .categoriestab-left.product-tab.col-md-9.flex-9
+                          .title-tab-content.d-flex.justify-content-start
+                            ul.nav.nav-tabs
+                              li
+                                a.active(
+                                  data-toggle="tab" 
+                                  href="#new"
+                                  ) New Arrivals
+                              li
+                                a(
+                                  data-toggle="tab" 
+                                  href="#best"
+                                  ) Best Sellers
+                              li
+                                a(
+                                  data-toggle="tab" 
+                                  href="#sale"
+                                  ) Special Products
+                          .tab-content
+                            #new.tab-pane.fade.in.active.show
+                              .category-product-index.owl-carousel.owl-theme.owl-loaded.owl-drag
+                               each product in products
+                                .item.text-center.dynamic
+                                  .product-miniature.first-item.js-product-miniature.item-one
+                                    .thumbnail-container
+                                      a(href="product-detail.html")
+                                          img.img-fluid.image-cover(
+                                            alt="img" 
+                                            src=`/admin/upload/images/products/${product.image[1]}`
+                                            )
+                                          img.img-fluid.image-secondary(
+                                          alt="img" 
+                                          src=`/admin/upload/images/products/${product.image[2]}`
+                                          )
+                                          
+                                      .product-flags.discount -30%
+                                      .highlighted-informations
+                                        .variant-links
+                                          a.color.beige(
+                                            title="Beige" 
+                                            href="#"
+                                            )
+                                          a.color.orange(
+                                            title="Orange" 
+                                            href="#"
+                                            )
+                                          a.color.green(
+                                            title="Green" 
+                                            href="#"
+                                            )
+                                    .product-description
+                                      .product-groups
+                                        .product-title
+                                          a(href="product-detail.html")= product.name
+                                        .rating
+                                          .star-content
+                                            .star
+                                            .star
+                                            .star
+                                            .star
+                                            .star
+                                        .product-group-price
+                                          .product-price-and-shipping
+                                            span.price £20.08
+                                            del.regular-price £28.68
+                                      .product-buttons.d-flex.justify-content-center
+                                        form.formAddToCart(
+                                          method="post" 
+                                          action="#"
+                                          )
+                                          a.add-to-cart(
+                                            data-button-action="add-to-cart" 
+                                            href="#"
+                                            )
+                                            i.fa.fa-shopping-cart(aria-hidden="true")
+                                        a.addToWishlist(
+                                          onclick="" 
+                                          data-rel="1" 
+                                          href="#"
+                                          )
+                                          i.fa.fa-heart(aria-hidden="true")
+                                        a.quick-view.hidden-sm-down(
+                                          data-link-action="quickview" 
+                                          href="#"
+                                          )
+                                          i.fa.fa-eye(aria-hidden="true")
+                            #best.tab-pane.fade
+                              .category-product-index.owl-carousel.owl-theme
+                                .item.text-center
+                                  .product-miniature.js-product-miniature.item-one.first-item
+                                    .thumbnail-container
+                                      a(href="product-detail.html")
+                                        img.img-fluid.image-cover(
+                                          alt="img" 
+                                          src="img/product/4.jpg"
+                                          )
+                                        img.img-fluid.image-secondary(
+                                          alt="img" 
+                                          src="img/product/10.jpg"
+                                          )
+                                      .product-flags.discount -30%
+                                      .highlighted-informations
+                                        .variant-links
+                                          a.color.beige(
+                                            title="Beige" 
+                                            href="#"
+                                            )
+                                          a.color.orange(
+                                            title="Orange" 
+                                            href="#"
+                                            )
+                                          a.color.green(
+                                            title="Green" 
+                                            href="#"
+                                            )
+                                    .product-description
+                                      .product-groups
+                                        .product-title
+                                          a(href="product-detail.html") Nam semper a ligula nec
+                                        .rating
+                                          .star-content
+                                            .star
+                                            .star
+                                            .star
+                                            .star
+                                            .star
+                                        .product-group-price
+                                          .product-price-and-shipping
+                                            span.price £20.08
+                                            del.regular-price £28.68
+                                      .product-buttons.d-flex.justify-content-center
+                                        form.formAddToCart(
+                                          method="post" 
+                                          action="#"
+                                          )
+                                          a.add-to-cart(
+                                            data-button-action="add-to-cart" 
+                                            href="#"
+                                            )
+                                            i.fa.fa-shopping-cart(aria-hidden="true")
+                                        a.addToWishlist(
+                                          onclick="" 
+                                          data-rel="1" 
+                                          href="#"
+                                          )
+                                          i.fa.fa-heart(aria-hidden="true")
+                                        a.quick-view.hidden-sm-down(
+                                          data-link-action="quickview" 
+                                          href="#"
+                                          )
+                                          i.fa.fa-eye(aria-hidden="true")
+                                .item.text-center
+                                  .product-miniature.js-product-miniature.item-one.first-item
+                                    .thumbnail-container
+                                      a(href="product-detail.html")
+                                        img.img-fluid.image-cover(
+                                          alt="img" 
+                                          src="img/product/5.jpg"
+                                          )
+                                        img.img-fluid.image-secondary(
+                                          alt="img" 
+                                          src="img/product/12.jpg"
+                                          )
+                                      .product-flags.discount -10%
+                                      .highlighted-informations
+                                        .variant-links
+                                          a.color.beige(
+                                            title="Beige" 
+                                            href="#"
+                                            )
+                                          a.color.orange(
+                                            title="Orange" 
+                                            href="#"
+                                            )
+                                          a.color.green(
+                                            title="Green" 
+                                            href="#"
+                                            )
+                                    .product-description
+                                      .product-groups
+                                        .product-title
+                                          a(href="product-detail.html") Nulla et justo non augue
+                                        .rating
+                                          .star-content
+                                            .star
+                                            .star
+                                            .star
+                                            .star
+                                            .star
+                                        .product-group-price
+                                          .product-price-and-shipping
+                                            span.price £20.08
+                                            del.regular-price £28.68
+                                      .product-buttons.d-flex.justify-content-center
+                                        form.formAddToCart(
+                                          method="post" 
+                                          action="#"
+                                          )
+                                          a.add-to-cart(
+                                            data-button-action="add-to-cart" 
+                                            href="#"
+                                            )
+                                            i.fa.fa-shopping-cart(aria-hidden="true")
+                                        a.addToWishlist(
+                                          onclick="" 
+                                          data-rel="1" 
+                                          href="#"
+                                          )
+                                          i.fa.fa-heart(aria-hidden="true")
+                                        a.quick-view.hidden-sm-down(
+                                          data-link-action="quickview" 
+                                          href="#"
+                                          )
+                                          i.fa.fa-eye(aria-hidden="true")
+                                .item.text-center
+                                  .product-miniature.js-product-miniature.item-one.first-item
+                                    .thumbnail-container
+                                      a(href="product-detail.html")
+                                        img.img-fluid.image-cover(
+                                          alt="img" 
+                                          src="img/product/6.jpg"
+                                          )
+                                        img.img-fluid.image-secondary(
+                                          alt="img" 
+                                          src="img/product/13.jpg"
+                                          )
+                                      .highlighted-informations
+                                        .variant-links
+                                          a.color.beige(
+                                            title="Beige" 
+                                            href="#"
+                                            )
+                                          a.color.orange(
+                                            title="Orange" 
+                                            href="#"
+                                            )
+                                          a.color.green(
+                                            title="Green" 
+                                            href="#"
+                                            )
+                                    .product-description
+                                      .product-groups
+                                        .product-title
+                                          a(href="product-detail.html") Nulla et justo non augue
+                                        .rating
+                                          .star-content
+                                            .star
+                                            .star
+                                            .star
+                                            .star
+                                            .star
+                                        .product-group-price
+                                          .product-price-and-shipping
+                                            span.price £20.08
+                                      .product-buttons.d-flex.justify-content-center
+                                        form.formAddToCart(
+                                          method="post" 
+                                          action="#"
+                                          )
+                                          a.add-to-cart(
+                                            data-button-action="add-to-cart" 
+                                            href="#"
+                                            )
+                                            i.fa.fa-shopping-cart(aria-hidden="true")
+                                        a.addToWishlist(
+                                          onclick="" 
+                                          data-rel="1" 
+                                          href="#"
+                                          )
+                                          i.fa.fa-heart(aria-hidden="true")= 'admin@admin.com'
+                                        a.quick-view.hidden-sm-down(
+                                          data-link-action="quickview" 
+                                          href="#"
+                                          )
+                                          i.fa.fa-eye(aria-hidden="true")
+                            #sale.tab-pane.fade
+                              .category-product-index.owl-carousel.owl-theme
+                                .item.text-center
+                                  .product-miniature.js-product-miniature.item-one.first-item
+                                    .thumbnail-container
+                                      a(href="product-detail.html")
+                                        img.img-fluid.image-cover(
+                                          alt="img" 
+                                          src="img/product/7.jpg"
+                                          )
+                                        img.img-fluid.image-secondary(
+                                          alt="img" 
+                                          src="img/product/14.jpg"
+                                          )
+                                      .product-flags.discount -30%
+                                      .highlighted-informations
+                                        .variant-links
+                                          a.color.beige(
+                                            title="Beige" 
+                                            href="#"
+                                            )
+                                          a.color.orange(
+                                            title="Orange" 
+                                            href="#"
+                                            )
+                                          a.color.green(
+                                            title="Green" 
+                                            href="#"
+                                            )
+                                    .product-description
+                                      .product-groups
+                                        .product-title
+                                          a(href="product-detail.html") Nulla et justo non augue
+                                        .rating
+                                          .star-content
+                                            .star
+                                            .star
+                                            .star
+                                            .star
+                                            .star
+                                        .product-group-price
+                                          .product-price-and-shipping
+                                            span.price £20.08
+                                            del.regular-price £28.68
+                                      .product-buttons.d-flex.justify-content-center
+                                        form.formAddToCart(
+                                          method="post" 
+                                          action="#"
+                                          )
+                                          a.add-to-cart(
+                                            data-button-action="add-to-cart" 
+                                            href="#"
+                                            )
+                                            i.fa.fa-shopping-cart(aria-hidden="true")
+                                        a.addToWishlist(
+                                          onclick="" 
+                                          data-rel="1" 
+                                          href="#"
+                                          )
+                                          i.fa.fa-heart(aria-hidden="true")
+                                        a.quick-view.hidden-sm-down(
+                                          data-link-action="quickview" 
+                                          href="#"
+                                          )
+                                          i.fa.fa-eye(aria-hidden="true")
+                                .item.text-center
+                                  .product-miniature.js-product-miniature.item-one.first-item
+                                    .thumbnail-container
+                                      a(href="product-detail.html")
+                                        img.img-fluid.image-cover(
+                                          alt="img" 
+                                          src="img/product/8.jpg"
+                                          )
+                                        img.img-fluid.image-secondary(
+                                          alt="img" 
+                                          src="img/product/15.jpg"
+                                          )
+                                      .product-flags.discount -20%
+                                      .highlighted-informations
+                                        .variant-links
+                                          a.color.beige(
+                                            title="Beige" 
+                                            href="#"
+                                            )
+                                          a.color.orange(
+                                            title="Orange" 
+                                            href="#"
+                                            )
+                                          a.color.green(
+                                            title="Green" 
+                                            href="#"
+                                            )
+                                    .product-description
+                                      .product-groups
+                                        .product-title
+                                          a(href="product-detail.html") Nulla et justo non augue
+                                        .rating
+                                          .star-content
+                                            .star
+                                            .star
+                                            .star
+                                            .star
+                                            .star
+                                        .product-group-price
+                                          .product-price-and-shipping
+                                            span.price £20.08
+                                            del.regular-price £28.68
+                                      .product-buttons.d-flex.justify-content-center
+                                        form.formAddToCart(
+                                          method="post" 
+                                          action="#"
+                                          )
+                                          a.add-to-cart(
+                                            data-button-action="add-to-cart" 
+                                            href="#"
+                                            )
+                                            i.fa.fa-shopping-cart(aria-hidden="true")
+                                        a.addToWishlist(
+                                          onclick="" 
+                                          data-rel="1" 
+                                          href="#"
+                                          )
+                                          i.fa.fa-heart(aria-hidden="true")
+                                        a.quick-view.hidden-sm-down(
+                                          data-link-action="quickview" 
+                                          href="#"
+                                          )
+                                          i.fa.fa-eye(aria-hidden="true")
+                                .item.text-center
+                                  .product-miniature.js-product-miniature.item-one.first-item
+                                    .thumbnail-container
+                                      a(href="product-detail.html")
+                                        img.img-fluid.image-cover(
+                                          alt="img" 
+                                          src="img/product/9.jpg"
+                                          )
+                                        img.img-fluid.image-secondary(
+                                          alt="img" 
+                                          src="img/product/16.jpg"
+                                          )
+                                      .product-flags.discount -20%
+                                      .highlighted-informations
+                                        .variant-links
+                                          a.color.beige(
+                                            title="Beige" 
+                                            href="#"
+                                            )
+                                          a.color.orange(
+                                            title="Orange" 
+                                            href="#"
+                                            )
+                                          a.color.green(
+                                            title="Green" 
+                                            href="#"
+                                            )
+                                    .product-description
+                                      .product-groups
+                                        .product-title
+                                          a(href="product-detail.html") Nulla et justo non augue
+                                        .rating
+                                          .star-content
+                                            .star
+                                            .star
+                                            .star
+                                            .star
+                                            .star
+                                        .product-group-price
+                                          .product-price-and-shipping
+                                            span.price £20.08
+                                            del.regular-price £28.68
+                                      .product-buttons.d-flex.justify-content-center
+                                        form.formAddToCart(
+                                          method="post" 
+                                          action="#"
+                                          )
+                                          a.add-to-cart(
+                                            data-button-action="add-to-cart" 
+                                            href="#"
+                                            )
+                                            i.fa.fa-shopping-cart(aria-hidden="true")
+                                        a.addToWishlist(
+                                          onclick="" 
+                                          data-rel="1" 
+                                          href="#"
+                                          )
+                                          i.fa.fa-heart(aria-hidden="true")
+                                        a.quick-view.hidden-sm-down(
+                                          data-link-action="quickview" 
+                                          href="#"
+                                          )
+                                          i.fa.fa-eye(aria-hidden="true")
+              .container
+                // banner
+                .section.spacing-10.group-image-special.col-lg-12.col-xs-12
+                  .row
+                    .col-lg-6.col-md-6
+                      .effect
+                        a(href="#")
+                          img.img-fluid(
+                            title="banner-1" 
+                            alt="banner-1" 
+                            src="img/home/effect1.jpg"
+                            )
+                    .col-lg-6.col-md-6
+                      .effect
+                        a(href="#")
+                          img.img-fluid(
+                            title="banner-2" 
+                            alt="banner-2" 
+                            src="img/home/effect2.jpg"
+                            )
+                
+              // banner
+              .container
+                .section.spacing-10.group-image-special.col-lg-12.col-xs-12
+                  .row
+                    .col-lg-6.col-md-6
+                      .effect
+                        a(href="#")
+                          img.img-fluid(
+                            title="banner-1" 
+                            alt="banner-1" 
+                            src="img/home/effect3.jpg"
+                            )
+                    .col-lg-6.col-md-6
+                      .effect
+                        a(href="#")
+                          img.img-fluid(
+                            title="banner-2" 
+                            alt="banner-2" 
+                            src="img/home/effect4.jpg"
+                            )
+                // testimonial
+                .section.testimonial-block.col-lg-12.col-xs-12
+                  .row
+                    .col-lg-12.col-md-12
+                      .block
+                        .owl-carousel.owl-theme.testimonial-type-one
+                          .item.type-one.d-flex.align-items-center.flex-column
+                            .textimonial-image
+                              i.icon-testimonial
+                            .desc-testimonial
+                              .testimonial-content
+                                .text
+                                  p
+                                    | " Liquam quis risus viverra, ornare ipsum vitae, congue tellus.
+                                    |   Vestibulum nunc lorem, scelerisque a tristique non, accumsan
+                                    |   ornare eros. Nullam sapien metus, volutpat dictum, accumsan
+                                    |   ornare eros. Nullam sapien metus, volutpat dictum "
+                              .testimonial-info
+                                h5.mt-0.box-info David Jame
+                                p.box-dress DESIGNER
+                          .item.type-one.d-flex.align-items-center.flex-column
+                            .textimonial-image
+                              i.icon-testimonial
+                            .desc-testimonial
+                              .testimonial-content
+                                .text
+                                  p
+                                    | " Liquam quis risus viverra, ornare ipsum vitae, congue tellus.
+                                    |   Vestibulum nunc lorem, scelerisque a tristique non, accumsan
+                                    |   ornare eros. Nullam sapien metus, volutpat dictum, accumsan
+                                    |   ornare eros. Nullam sapien metus, volutpat dictum "
+                              .testimonial-info
+                                h5.mt-0.box-info Max Control
+                                p.box-dress DEVELOPER
+                          .item.type-one.d-flex.align-items-center.flex-column
+                            .textimonial-image
+                              i.icon-testimonial
+                            .desc-testimonial
+                              .testimonial-content
+                                .text
+                                  p
+                                    | " Liquam quis risus viverra, ornare ipsum vitae, congue tellus.
+                                    |   Vestibulum nunc lorem, scelerisque a tristique non, accumsan
+                                    |   ornare eros. Nullam sapien metus, volutpat dictum, accumsan
+                                    |   ornare eros. Nullam sapien metus, volutpat dictum "
+                              .testimonial-info
+                                h5.mt-0.box-info John Do
+                                p.box-dress CSS - HTML
+                          .item.type-one.d-flex.align-items-center.flex-column
+                            .textimonial-image
+                              i.icon-testimonial
+                            .desc-testimonial
+                              .testimonial-content
+                                .text
+                                  p
+                                    | " Liquam quis risus viverra, ornare ipsum vitae, congue tellus.
+                                    |   Vestibulum nunc lorem, scelerisque a tristique non, accumsan
+                                    |   ornare eros. Nullam sapien metus, volutpat dictum, accumsan
+                                    |   ornare eros. Nullam sapien metus, volutpat dictum "
+                              .testimonial-info
+                                h5.mt-0.box-info Elizabeth Pham
+                                p.box-dress DEVELOPER
+              // SHOP THE LOOK
+              .section.spacing-10.groupbanner-special
+                .title-block
+                  span.sub-title shop the lookbook
+                  span SHOP THE LOOK
+                  span
+                    | Our Lookbook 2018
+                    br
+                    | hand-picked arrivals from
+                    br
+                    | the best designer
+                .row
+                  .tiva-lookbook.default.col-lg-6.col-md-6.col-xs-12
+                    .row
+                      .items.col-lg-12.col-sm-12.col-xs-12
+                        .tiva-content-lookbook
+                          img.img-fluid.img-responsive(
+                            alt="lookbook" 
+                            src="img/home/home1-tolltip1.jpg"
+                            )
+                          .item-lookbook.item1
+                            span.number-lookbook +
+                            .content-lookbook
+                              .main-lookbook.d-flex.align-items-center
+                                .item-thumb
+                                  a(href="product-detail.html")
+                                    img(
+                                      alt="lorem-ipsum-dolor-sit-amet" 
+                                      src="img/home/icon-tolltip2.jpg"
+                                      )
+                                .content-bottom
+                                  .item-title
+                                    a(href="product-detail.html") Lorem ipsum dolor
+                                  .rating
+                                    .star-content
+                                      .star
+                                      .star
+                                      .star
+                                      .star
+                                      .star
+                                  .item-price £52.00
+                                  .readmore
+                                    a(href="product-detail.html") View More
+                          .item-lookbook.item2
+                            span.number-lookbook +
+                            .content-lookbook
+                              .main-lookbook.d-flex.align-items-center
+                                .item-thumb
+                                  a(href="product-detail.html")
+                                    img(
+                                      alt="contrary-to-popular-belief" 
+                                      src="img/home/icon-tolltip1.jpg"
+                                      )
+                                .content-bottom
+                                  .item-title
+                                    a(href="product-detail.html") Sed vel malesuada lorem
+                                  .rating
+                                    .star-content
+                                      .star
+                                      .star
+                                      .star
+                                      .star
+                                      .star
+                                  .item-price £68.00
+                                  .readmore
+                                    a(href="product-detail.html") View More
+                  // Module Lookbooks
+                  .tiva-lookbook.default.col-lg-6.col-md-6.col-xs-12
+                    .row
+                      .items.col-lg-12.col-sm-12.col-xs-12
+                        .tiva-content-lookbook
+                          img.img-fluid.img-responsive(
+                            alt="lookbook" 
+                            src="img/home/home1-tolltip2.jpg"
+                            )
+                          .item-lookbook.item3
+                            span.number-lookbook +
+                            .content-lookbook
+                              .main-lookbook.d-flex.align-items-center
+                                .item-thumb
+                                  a(href="product-detail.html")
+                                    img(
+                                      alt="lorem-ipsum-dolor-sit-amet" 
+                                      src="img/product/34.jpg"
+                                      )
+                                .content-bottom
+                                  .item-title
+                                    a(href="product-detail.html") Lorem ipsum dolor sit
+                                  .rating
+                                    .star-content
+                                      .star
+                                      .star
+                                      .star
+                                      .star
+                                      .star
+                                  .item-price £45.00
+                                  .readmore
+                                    a(href="product-detail.html") View More
+                          .item-lookbook.item4
+                            span.number-lookbook +
+                            .content-lookbook
+                              .main-lookbook.d-flex.align-items-center
+                                .item-thumb
+                                  a(href="product-detail.html")
+                                    img(
+                                      alt="lorem-ipsum-dolor-sit-amet" 
+                                      src="img/home/icon-tolltip6.jpg"
+                                      )
+                                .content-bottom
+                                  .item-title
+                                    a(href="product-detail.html") Lorem ipsum dolor
+                                  .rating
+                                    .star-content
+                                      .star
+                                      .star
+                                      .star
+                                      .star
+                                      .star
+                                  .item-price £21.00
+                                  .readmore
+                                    a(href="product-detail.html") View More
+                          .item-lookbook.item5
+                            span.number-lookbook +
+                            .content-lookbook
+                              .main-lookbook.d-flex.align-items-center
+                                .item-thumb
+                                  a(href="product-detail.html")
+                                    img(
+                                      alt="mug-the-adventure-begins" 
+                                      src="img/home/icon-tolltip4.jpg"
+                                      )
+                                .content-bottom
+                                  .item-title
+                                    a(href="product-detail.html") Sed vel malesuada lorem
+                                  .rating
+                                    .star-content
+                                      .star
+                                      .star
+                                      .star
+                                      .star
+                                      .star
+                                  .item-price £11.90
+                                  .readmore
+                                    a(href="product-detail.html") View More
+                        .info-lookbook
+                  // Module Lookbooks
+                  .tiva-lookbook.default.col-lg-6.col-md-6.col-xs-12
+                    .row
+                      .items.col-lg-12.col-sm-12.col-xs-12
+                        .tiva-content-lookbook
+                          img.img-fluid.img-responsive(
+                            alt="lookbook" 
+                            src="img/home/home1-tolltip3.jpg"
+                            )
+                          .item-lookbook.item6
+                            span.number-lookbook +
+                            .content-lookbook
+                              .main-lookbook.d-flex.align-items-center
+                                .item-thumb
+                                  a(href="product-detail.html")
+                                    img(
+                                      alt="mug-the-adventure-begins" 
+                                      src="img/home/icon-tolltip4.jpg"
+                                      )
+                                .content-bottom
+                                  .item-title
+                                    a(href="product-detail.html") Sed vel malesuada lorem
+                                  .rating
+                                    .star-content
+                                      .star
+                                      .star
+                                      .star
+                                      .star
+                                      .star
+                                  .item-price £11.90
+                                  .readmore
+                                    a(href="product-detail.html") View More
+                          .item-lookbook.item7
+                            span.number-lookbook +
+                            .content-lookbook
+                              .main-lookbook.d-flex.align-items-center
+                                .item-thumb
+                                  a(href="product-detail.html")
+                                    img(
+                                      alt="brown-bear-vector-graphics" 
+                                      src="img/product/13.jpg"
+                                      )
+                                .content-bottom
+                                  .item-title
+                                    a(href="product-detail.html") Orci varius natoque penatibus
+                                  .rating
+                                    .star-content
+                                      .star
+                                      .star
+                                      .star
+                                      .star
+                                      .star
+                                  .item-price £9.00
+                                  .readmore
+                                    a(href="product-detail.html") View More
+                          .item-lookbook.item8
+                            span.number-lookbook +
+                            .content-lookbook
+                              .main-lookbook.d-flex.align-items-center
+                                .item-thumb
+                                  a(href="product-detail.html")
+                                    img(
+                                      alt="lorem-ipsum-dolor-sit-amet" 
+                                      src="img/home/icon-tolltip6.jpg"
+                                      )
+                                .content-bottom
+                                  .item-title
+                                    a(href="product-detail.html") Etiam congue nisl nec
+                                  .rating
+                                    .star-content
+                                      .star
+                                      .star
+                                      .star
+                                      .star
+                                      .star
+                                  .item-price £16.00
+                                  .readmore
+                                    a(href="product-detail.html") View More
+                        .info-lookbook
+                  // Module Lookbooks
+                  .tiva-lookbook.default.col-lg-6.col-md-6.col-xs-12
+                    .row
+                      .items.col-lg-12.col-sm-12.col-xs-12
+                        .tiva-content-lookbook
+                          img.img-fluid.img-responsive(
+                            alt="lookbook" 
+                            src="img/home/home1-tolltip4.jpg"
+                            )
+                          .item-lookbook.item9
+                            span.number-lookbook +
+                            .content-lookbook
+                              .main-lookbook.d-flex.align-items-center
+                                .item-thumb
+                                  a(href="product-detail.html")
+                                    img(
+                                      alt="lorem-ipsum-dolor-sit-amet" 
+                                      src="img/home/icon-tolltip10.jpg"
+                                      )
+                                .content-bottom
+                                  .item-title
+                                    a(href="product-detail.html") Nam semper a ligula nec
+                                  .rating
+                                    .star-content
+                                      .star
+                                      .star
+                                      .star
+                                      .star
+                                      .star
+                                  .item-price £41.00
+                                  .readmore
+                                    a(href="product-detail.html") View More
+                          .item-lookbook.item10
+                            span.number-lookbook +
+                            .content-lookbook
+                              .main-lookbook.d-flex.align-items-center
+                                .item-thumb
+                                  a(href="product-detail.html")
+                                    img(
+                                      alt="lorem-ipsum-dolor-sit-amet" 
+                                      src="img/home/icon-tolltip8.jpg"
+                                      )
+                                .content-bottom
+                                  .item-title
+                                    a(href="product-detail.html") Donec accumsan lectus ut
+                                  .rating
+                                    .star-content
+                                      .star
+                                      .star
+                                      .star
+                                      .star
+                                      .star
+                                  .item-price £11.00
+                                  .readmore
+                                    a(href="product-detail.html") View More
+                          .item-lookbook.item11
+                            span.number-lookbook +
+                            .content-lookbook
+                              .main-lookbook.d-flex.align-items-center
+                                .item-thumb
+                                  a(href="product-detail.html")
+                                    img(
+                                      alt="lorem-ipsum-dolor-sit-amet" 
+                                      src="img/home/icon-tolltip9.jpg"
+                                      )
+                                .content-bottom
+                                  .item-title
+                                    a(href="product-detail.html") Fusce quis felis libero
+                                  .rating
+                                    .star-content
+                                      .star
+                                      .star
+                                      .star
+                                      .star
+                                      .star
+                                  .item-price £11.00
+                                  .readmore
+                                    a(href="product-detail.html") View More
+                        .info-lookbook
+              // recent posts
+              .container
+                .section.recent-post
+                  .title-block RECENT POST
+                  .row
+                    .col-md-4
+                      .item-post
+                        .thumbnail-img
+                          a(href="blog-detail.html")
+                            img(
+                              alt="img" 
+                              src="img/home/home1-post1.jpg"
+                              )
+                        .post-content
+                          .post-info
+                            span.comment
+                              i.fa.fa-comments-o(aria-hidden="true")
+                              span 0 Comments
+                            span.datetime
+                              i.fa.fa-calendar(aria-hidden="true")
+                              span April 12, 2018
+                          .post-title
+                            a(href="blog-detail.html") Lorem ipsum dolor sit amet
+                          .post-desc
+                            | Lorem ipsum dolor sit amet, consecte adipis cing elit, sed do eiusmod tempor incididunt ut labore et dolore magna
+                    .col-md-4
+                      .item-post
+                        .thumbnail-img
+                          a(href="blog-detail.html")
+                            img(
+                              alt="img" 
+                              src="img/home/home1-post2.jpg"
+                              )
+                        .post-content
+                          .post-info
+                            span.comment
+                              i.fa.fa-comments-o(aria-hidden="true")
+                              span 0 Comments
+                            span.datetime
+                              i.fa.fa-calendar(aria-hidden="true")
+                              span April 12, 2018
+                          .post-title
+                            a(href="blog-detail.html") Lorem ipsum dolor sit amet
+                          .post-desc
+                            | Lorem ipsum dolor sit amet, consecte adipis cing elit, sed do eiusmod tempor incididunt ut labore et dolore magna
+                    .col-md-4
+                      .item-post
+                        .thumbnail-img
+                          a(href="blog-detail.html")
+                            img(
+                              alt="img" 
+                              src="img/home/home1-post3.jpg"
+                              )
+                        .post-content
+                          .post-info
+                            span.comment
+                              i.fa.fa-comments-o(aria-hidden="true")
+                              span 0 Comments
+                            span.datetime
+                              i.fa.fa-calendar(aria-hidden="true")
+                              span April 12, 2018
+                          .post-title
+                            a(href="blog-detail.html") Lorem ipsum dolor sit amet
+                          .post-desc
+                            | Lorem ipsum dolor sit amet, consecte adipis cing elit, sed do eiusmod tempor incididunt ut labore et dolore magna
+                // partner
+                .section.introduct-logo
+                  .row
+                    .tiva-manufacture.col-lg-12.col-md-12.col-sm-12.col-xs-12
+                      .block
+                        #manufacture.owl-carousel.owl-theme.owl-loaded.owl-drag
+                          .item
+                            .logo-manu
+                              a(
+                                title="view products" 
+                                href="#"
+                                )
+                                img.img-fluid(
+                                  alt="img" 
+                                  src="img/home/icon-logo1.jpg"
+                                  )
+                          .item
+                            .logo-manu
+                              a(
+                                title="view products" 
+                                href="#"
+                                )
+                                img.img-fluid(
+                                  alt="img" 
+                                  src="img/home/icon-logo2.jpg"
+                                  )
+                          .item
+                            .logo-manu
+                              a(
+                                title="view products" 
+                                href="#"
+                                )
+                                img.img-fluid(
+                                  alt="img" 
+                                  src="img/home/icon-logo3.jpg"
+                                  )
+                          .item
+                            .logo-manu
+                              a(
+                                title="view products" 
+                                href="#"
+                                )
+                                img.img-fluid(
+                                  alt="img" 
+                                  src="img/home/icon-logo4.jpg"
+                                  )
+                          .item
+                            .logo-manu
+                              a(
+                                title="view products" 
+                                href="#"
+                                )
+                                img.img-fluid(
+                                  alt="img" 
+                                  src="img/home/icon-logo5.jpg"
+                                  )
+                          .item
+                            .logo-manu
+                              a(
+                                title="view products" 
+                                href="#"
+                                )
+                                img.img-fluid(
+                                  alt="img" 
+                                  src="img/home/icon-logo6.jpg"
+                                  )

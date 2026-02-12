@@ -1,0 +1,29 @@
+doctype html
+include head
+body
+.wrapper
+  include sidebar
+  .main-panel
+    include header
+    include flash_message
+    block content
+
+    include footer
+  script(src='/admin/assets/js/core/jquery-3.7.1.min.js')
+  script(src='/admin/assets/js/core/popper.min.js')
+  script(src='/admin/assets/js/core/bootstrap.min.js')
+
+  script(src='/admin/assets/js/plugin/jquery-scrollbar/jquery.scrollbar.min.js')
+  script(src='/admin/assets/js/plugin/chart.js/chart.min.js')
+  script(src='/admin/assets/js/plugin/jquery.sparkline/jquery.sparkline.min.js')
+  script(src='/admin/assets/js/plugin/chart-circle/circles.min.js')
+  script(src='/admin/assets/js/plugin/datatables/datatables.min.js')
+  script(src='/admin/assets/js/plugin/bootstrap-notify/bootstrap-notify.min.js')
+  script(src='/admin/assets/js/plugin/jsvectormap/jsvectormap.min.js')
+  script(src='/admin/assets/js/plugin/jsvectormap/world.js')
+
+  script(src='/admin/assets/js/plugin/sweetalert/sweetalert.min.js')
+
+  script(src='/admin/assets/js/kaiadmin.min.js')
+  script(src='/admin/assets/js/setting-demo.js')
+  script(src='/admin/assets/js/demo.js')

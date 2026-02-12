@@ -1,0 +1,39 @@
+extends ../layouts/app
+
+block content
+    .page-inner
+      .page-header
+        h3.fw-bold.mb-3 Brands
+        ul.breadcrumbs.mb-3
+          li.nav-home
+            a(href='#')
+              i.icon-home
+          li.separator
+            i.icon-arrow-right
+          li.nav-item
+            a(href='#') Brand
+          li.separator
+            i.icon-arrow-right
+          li.nav-item
+            a(href='#') Create
+
+      .row
+        .col-md-12
+          .card
+            .card-header
+              .card-title Brand Create
+
+            .card-body
+               form(action='/admin/brands/store' method='post')
+                  .row
+                    .col-md-6.col-lg-6
+                      .form-group
+                        label(for='brand_name') Brand Name
+                        input#brand_name.form-control(type='text' placeholder='Enter Brand Name' name='name' value= old.name || '')
+                        if(errors.name)
+                          small.form-text.error-message= errors.name
+                    
+                  .card-action
+                    button.btn.btn-primary(type='submit') Submit
+                    | 
+                    a(class='btn btn-danger' href="/admin/brands") Cancel

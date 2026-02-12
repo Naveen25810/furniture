@@ -1,0 +1,159 @@
+extends ../layouts/app
+
+block content
+
+  style. 
+    .imagecheck-figure {
+      position: relative;
+    }
+
+    .image-remove-icon {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      width: 22px;
+      height: 22px;
+      background: rgba(0, 0, 0, 0.7);
+      color: #fff;
+      font-size: 16px;
+      line-height: 22px;
+      text-align: center;
+      border-radius: 50%;
+      cursor: pointer;
+      z-index: 5;
+    }
+
+    .imagecheck-input:checked + .imagecheck-figure {
+      opacity: 0.5;
+    }
+
+    .imagecheck-input:checked + .imagecheck-figure .image-remove-icon {
+      background: #dc3545;
+    }
+
+  .container
+    .page-inner
+      .page-header
+        h3.fw-bold.mb-3 Products
+        ul.breadcrumbs.mb-3
+          li.nav-home
+            a(href='#')
+              i.icon-home
+          li.separator
+            i.icon-arrow-right
+          li.nav-item
+            a(href='#') Product
+          li.separator
+            i.icon-arrow-right
+          li.nav-item
+            a(href='#') Edit
+
+      .row
+        .col-md-12
+          .card
+            .card-header
+              .card-title Product Edit
+
+            .card-body
+            form(action = `/admin/products/update/${product._id}` method= 'post' enctype = 'multipart/form-data')
+              .row
+                .col-md-6.col-lg-6
+                  .form-group
+                    label(for='product_name') Product Name
+                    input#product_name.form-control(type='text' placeholder='Enter Product Name' name="name" value= old.name || product.name)
+                    if(errors.name)
+                      small.form-text.text-muted= errors.name
+                .col-md-6.col-lg-6
+                  .form-group
+                    label(for='category') Category
+                    select#category.form-control(name='category')
+                      option Select Category
+                       each value in category
+                         option(value = value.id selected=(value._id.toString() === product.category.toString()))= value.name
+                    if(errors.category)
+                      small.form-text.text-muted= errors.category
+                .col-md-6.col-lg-6
+                  .form-group
+                    label(for='sku') SKU
+                    input#sku.form-control(type='text' placeholder='Enter Product SKU' name="sku" value= old.sku || product.name)
+                    if(errors.sku)
+                      small.form-text.text-muted= errors.sku
+                .col-md-6.col-lg-6
+                  .form-group
+                    label(for='quantity') Quantity
+                    input#quantity.form-control(type='number' placeholder='Enter Product Quantity' name="quantity" value= old.quantity || product.quantity)
+                    if(errors.quantity)
+                      small.form-text.text-muted= errors.quantity
+                .col-md-6.col-lg-6
+                  .form-group
+                    label(for='price') Price
+                    input#price.form-control(type='text' placeholder='Enter Product Price' name="price" value = old.price || product.price)
+                    if(errors.price)
+                      small.form-text.text-muted= errors.price
+                .col-md-6.col-lg-6
+                  .form-group
+                    label(for='sale_price') Sale Price
+                    input#sale_price.form-control(type='text' placeholder='Enter Product Sale Price' name="sale_price" value = old.sale_price || product.sale_price)
+                    if(errors.sale_price)
+                      small.form-text.text-muted= errors.sale_price
+                .col-md-6.col-lg-6
+                  .form-group
+                    label(for='sale_price') Status
+                    select#status.form-control
+                      option select
+                      option(value = 1 selected = (1 == product.status)) active 
+                      option(value = 2 selected = (2 == product.status)) inactive
+                    if(errors.sale_price)
+                      small.form-text.text-muted= errors.sale_price
+                .col-md-6.col-lg-6
+                  .form-group
+                    label(for='images') Images
+                    input#images.form-control(type='file' multiple placeholder='Enter Product Sale Price' name="images")
+                    input.imagecheck-input(
+                          type="hidden"
+                          name="removeImages"
+                          value=photo
+                        )
+                    if(errors.images)
+                      small.form-text.text-muted= errors.images
+                    .form-group
+                    .row
+                     each photo in product.image
+                      .col-6.col-sm-4                        
+                        figure.imagecheck-figure
+                          span.image-remove-icon(data-remove data-id=`${photo}`) &times;
+                          img.imagecheck-image(
+                            src=`/admin/upload/images/products/${photo}`
+                            alt="Product image"
+                          )
+
+
+                .col-md-6.col-lg-6
+                  .form-group
+                    label(for='description') Product Description
+                    textarea#images.form-control( placeholder='Enter Product Description' name="description")= old.description || product.description
+                    if(errors.description)
+                      small.form-text.text-muted= errors.description
+                .card-action
+                  button.btn.btn-primary Submit
+                  | 
+                  a(class='btn btn-danger' href='/admin/products') Cancel
+
+  script.
+    let removedImages = [];
+    document.addEventListener('click', function (e) {
+      
+      const removeBtn = e.target.closest('[data-remove]');
+      if (!removeBtn) return;
+      removedImages.push(e.target.getAttribute('data-id'));
+      console.log(removedImages);
+      const box = removeBtn.closest('.imagecheck-figure')
+
+      if (!box) return;
+
+      const hiddenInput = $('.imagecheck-input').val(removedImages.join(','));
+      console.log(box.querySelector('input[type="hidden"]'));
+      if (hiddenInput) hiddenInput.disabled = false;
+
+      box.remove();
+    });

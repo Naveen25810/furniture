@@ -1,0 +1,50 @@
+extends ../layouts/app
+
+block content
+    .page-inner
+      .page-header
+        h3.fw-bold.mb-3 Category
+        ul.breadcrumbs.mb-3
+          li.nav-home
+            a(href='#')
+              i.icon-home
+          li.separator
+            i.icon-arrow-right
+          li.nav-item
+            a(href='#') Category
+          li.separator
+            i.icon-arrow-right
+          li.nav-item
+            a(href='#') Create
+
+      .row
+        .col-md-12
+          .card
+            .card-header
+              .card-title Category Create
+
+            .card-body
+               form(action='/admin/category/store' method='post')
+                  .row
+                    .col-md-6.col-lg-6
+                      .form-group
+                        label(for='name') Category Name
+                        input#category_name.form-control(type='text' placeholder='Enter Category Name' name='name' value= old.name || '')
+                        if(errors.name)
+                          small.form-text.error-message= errors.name
+                    .col-md-6.col-lg-6
+                      .form-group
+                        label(for='category') Description
+                        textarea#category.form-control(placeholder='Enter Description' name='description')= old.description || ''
+                    .form-group
+                        label(for='name') Select Parent Category
+                        select#category_name.form-control(name = 'is_parent')
+                          option(value = "") select a parent
+                          each value in category
+                            option(value = `${value.id}`)=value.name 
+                        if(errors.is_parent)
+                          small.form-text.error-message= errors.is_parent
+                  .card-action
+                    button.btn.btn-primary(type='submit') Submit
+                    | 
+                    a(class='btn btn-danger' href="/admin/category") Cancel

@@ -1,0 +1,262 @@
+header
+  // header left mobie
+  .header-mobile.d-md-none
+    .mobile.hidden-md-up.text-xs-center.d-flex.align-items-center.justify-content-around
+      // menu left
+      .item-mobile-top(id="mobile_mainmenu")
+        i.fa.fa-bars(aria-hidden="true")
+      // logo
+      .mobile-logo
+        a(href="/")
+          img.logo-mobile.img-fluid(
+            alt="Prestashop_Furnitica" 
+            src="/img/home/logo-mobie.png"
+            )
+      // menu right
+      .mobile-menutop(data-target="#mobile-pagemenu")
+        i.zmdi.zmdi-more
+    // search
+    .d-flex(id="mobile_search")
+      div(id="mobile_search_content")
+        form(
+          action="#" 
+          method="get"
+          )
+          input(
+            placeholder="Search" 
+            value="" 
+            name="s" 
+            type="text"
+            )
+          button(type="submit")
+            i.fa.fa-search
+      div(class="desktop_cart")
+        .blockcart.block-cart.cart-preview.tiva-toggle
+          .header-cart.tiva-toggle-btn
+            span.cart-products-count 1
+            i.fa.fa-shopping-cart(aria-hidden="true")
+          .dropdown-content
+            .cart-content
+              table
+                tbody
+                
+                  tr
+                    td.product-image
+                      a(href="product-detail.html")
+                        img(
+                          alt="Product" 
+                          src="/img/product/5.jpg"
+                          )
+                    td
+                      .product-name
+                        a(href="product-detail.html") Organic Strawberry Fruits1
+                      div
+                        | 2 x
+                        span.product-price £28.98
+                    td.action
+                      a.remove(href="#")
+                        i.fa.fa-trash-o(aria-hidden="true")
+                  tr.total
+                    td(colspan="2") Total:
+                    td £92.96
+                  tr
+                    td.d-flex.justify-content-center(colspan="3")
+                      .cart-button
+                        a(
+                          title="View Cart" 
+                          href="/view-cart"
+                          ) View Cart
+                        a(
+                          title="Checkout" 
+                          href="product-checkout.html"
+                          ) Checkout
+  // header desktop
+  .header-top.d-xs-none
+    .container
+      .row
+        // logo
+        .col-sm-2.col-md-2.d-flex.align-items-center
+          #logo
+            a(href="/")
+              img.img-fluid(
+                alt="logo" 
+                src="/img/home/logo.png"
+                )
+        // menu
+        .col-sm-5.col-md-5.align-items-center.justify-content-center.navbar-expand-md.main-menu
+          .menu.navbar.collapse.navbar-collapse
+            ul.menu-top.navbar-nav
+             
+              li.nav-link
+                a.parent(href="/") Home
+        // search and acount
+        .col-sm-5.col-md-5.d-flex.align-items-center.justify-content-end(id="search_widget")
+          form(
+            action="#" 
+            method="get"
+            )
+            span.ui-helper-hidden-accessible(
+              aria-live="polite" 
+              role="status"
+              )
+            input.ui-autocomplete-input(
+              autocomplete="off" 
+              placeholder="Search" 
+              value="" 
+              name="s" 
+              type="text"
+              )
+            button(type="submit")
+              i.fa.fa-search
+          .hidden-sm-down.dropdown(id="block_myaccount_infos")
+            .myaccount-title
+              a.acount(
+                data-toggle="collapse" 
+                href="#acount"
+                )
+                i.fa.fa-user(aria-hidden="true")
+                span Account
+                i.fa.fa-angle-down(aria-hidden="true")
+            #acount.collapse
+              .account-list-content
+                
+                if(!user)
+                  div
+                    a.login(
+                      title="Log in to your customer account" 
+                      rel="nofollow" 
+                      href="/login"
+                      )
+                      i.fa.fa-sign-in
+                      span Sign in
+                  div
+                    a.register(
+                      title="Register Account" 
+                      rel="nofollow" 
+                      href="/register"
+                      )
+                      i.fa.fa-user
+                      span Register Account
+                else
+                  div
+                    a.login(
+                      title="Log in to your customer account" 
+                      rel="nofollow" 
+                      href="/profile"
+                      )
+                      i.fa.fa-cog
+                      span My Account
+                  div
+                    a.check-out(
+                      title="Checkout" 
+                      rel="nofollow" 
+                      href="product-checkout.html"
+                      )
+                      i.fa.fa-sign-out(aria-hidden="true")
+                      span logout
+                  div
+                    a.check-out(
+                      title="Checkout" 
+                      rel="nofollow" 
+                      href="product-checkout.html"
+                      )
+                      i.fa.fa-check(aria-hidden="true")
+                      span Checkout
+                  div(class="link_wishlist")
+                    a(
+                      title="My Wishlists" 
+                      href="user-wishlist.html"
+                      )
+                      i.fa.fa-heart
+                      span My Wishlists
+                .currency-selector.groups-selector.hidden-sm-down(id="desktop_currency_selector")
+                  ul.list-inline
+                    li
+                      a(
+                        href="#" 
+                        rel="nofollow" 
+                        title="Euro"
+                        ) EUR
+                    li.current.list-inline-item
+                      a(
+                        href="#" 
+                        rel="nofollow" 
+                        title="British Pound Sterling"
+                        ) GBP
+                .language-selector.groups-selector.hidden-sm-down(id="desktop_language_selector")
+                  ul.list-inline
+                    li.list-inline-itemcurrent
+                      a(href="#")
+                        img.img-fluid(
+                          height="11" 
+                          width="16" 
+                          alt="English" 
+                          src="/img/home/home1-flas.jpg"
+                          )
+                    li.list-inline-item
+                      a(href="#")
+                        img.img-fluid(
+                          height="11" 
+                          width="16" 
+                          alt="Italiano" 
+                          src="/img/home/home1-flas2.jpg"
+                          )
+                    li.list-inline-item
+                      a(href="#")
+                        img.img-fluid(
+                          height="11" 
+                          width="16" 
+                          alt="Français" 
+                          src="/img/home/home1-flas3.jpg"
+                          )
+                    li.list-inline-item
+                      a(href="#")
+                        img.img-fluid(
+                          height="11" 
+                          width="16" 
+                          alt="Español" 
+                          src="/img/home/home1-flas4.jpg"
+                          )
+          div(class="desktop_cart")
+            .blockcart.block-cart.cart-preview.tiva-toggle
+              .header-cart.tiva-toggle-btn
+                span.cart-products-count= carts && carts.items ? carts.items.length : 0
+                i.fa.fa-shopping-cart(aria-hidden="true")
+
+              if user && carts && carts.items && carts.items.length > 0
+                .dropdown-content
+                  .cart-content
+                    table
+                      tbody
+                        - let totalAmount = 0
+                        each cart in carts.items
+                          - const itemTotal = Number(cart.products.price) * cart.quantity
+                          - totalAmount += itemTotal
+                          tr
+                            td.product-image
+                              a(href="product-detail.html")
+                                img(
+                                  alt="Product"
+                                  src="/img/product/5.jpg"
+                                )
+                            td
+                              .product-name
+                                a(href="product-detail.html") #{cart.products.name}
+                              div
+                                | #{cart.quantity} x
+                                span.product-price ₹#{cart.products.price}
+                            td.action
+                              a.remove(href="#")
+                                i.fa.fa-trash-o(aria-hidden="true")
+
+                        tr.total
+                          td(colspan="2") Total:
+                          td ₹#{totalAmount}
+
+                        tr
+                          td.d-flex.justify-content-center(colspan="3")
+                            .cart-button
+                              a(title="View Cart" href="/view-cart") View Cart
+                              a(title="Checkout" href="/checkout") Checkout
+
+

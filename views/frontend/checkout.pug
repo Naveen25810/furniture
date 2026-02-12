@@ -1,0 +1,167 @@
+extends layouts/app
+
+block vars
+  - var bodyId = ""
+  - var bodyClass = "product-checkout checkout-cart"
+
+block content
+    #checkout.main-content
+      .wrap-banner
+        
+        // main
+        #wrapper-site
+          .container
+            .row
+              #content-wrapper.col-xs-12.col-sm-12.col-md-12.col-lg-12.onecol
+                #main
+                  .cart-grid.row
+                    .col-md-9.check-info
+
+                      // STEP 1
+                      .checkout-step.active(data-step="1" class="profile-info-step")
+                        .checkout-personal-step
+                          h3.step-title.h3.info
+                            span.step-number 1
+                            | PERSONAL INFORMATION
+
+                        .content.step-content
+                          
+                          .tab-content
+                            #checkout-guest-form.tab-pane.fade.show.active.profile-info
+                              form#customer-form(action="#" data-action="/save-profile-info")
+                                .form-group.row
+                                  input.form-control(type="text" name="first_name" placeholder="First name" readonly value= user.first_name)
+                                .form-group.row
+                                  input.form-control(type="text" name="last_name" placeholder="Last name" readonly value= user.last_name)
+                                .form-group.row
+                                  input.form-control(type="email" name="email" placeholder="Email" readonly value= user.email)
+                                .form-group.row
+                                  input.form-control(type="text" id="phone" name="phone" placeholder="Phone" value= user.phone || "")
+
+                                button.btn.btn-primary.next-step(type="button" data-inactive-class="profile-info-step" data-active-class="address-step" data-current-step="profile-info" data-next-step="address")
+                                  | Continue
+
+                      // STEP 2
+                      .checkout-step(data-step="2",class="address-step")
+                        .checkout-personal-step
+                          h3.step-title.h3
+                            span.step-number 2
+                            | Addresses
+                      form#customer-form(action="#" data-action="/save-address")
+                        .step-content(class="address display-none" style="display:none")
+                          .form-group
+                            input.form-control(type="text" id="country" name="country" placeholder="Country" value= user.address[0].country)
+                          .form-group
+                            input.form-control(type="text" id="state" name="state" placeholder="State" value= user.address[0].state)
+                          .form-group
+                            input.form-control(type="text" id="city" name="city" placeholder="City" value= user.address[0].city)
+                          form-group
+                            input.form-control(type="text" id="pincode" name="pincode" placeholder="Pincode" value = user.address[0].pincode)
+                            .form-group
+                            input.form-control(type="text" id="address" name="address" placeholder="Address" value = user.address[0].address)
+
+                          button.btn.btn-primary.next-step(type="button" data-inactive-class="address-step" data-active-class="payment-step" data-current-step="address" data-next-step="payment-step")
+                            | Continue
+
+                     
+                      .checkout-step(data-step="3" class="payment-step")
+                        .checkout-personal-step
+                          h3.step-title.h3
+                            span.step-number 3
+                            | Payment
+                      form#customer-form(action="/place-order" method= "POST")
+                        .step-content(class= "payment")
+                          .form-group
+                            label
+                            input(type="radio" name="payment_method" value="cod" checked)
+                            | Cash on Delivery
+                          button.btn.btn-primary.next-step(type="submit" )
+                            | Place Order
+
+                    .cart-grid-right.col-xs-12.col-lg-3
+                      .cart-summary
+                        .cart-detailed-totals
+                          .cart-summary-products
+                            .summary-label There are 3 item in your cart
+                          #cart-subtotal-products.cart-summary-line
+                            span.label.js-subtotal
+                              | Total products:
+                            span.value &pound;200.00
+                          #cart-subtotal-shipping.cart-summary-line
+                            span.label
+                              | Total Shipping:
+                            span.value Free
+                            div
+                              small.value
+                          .cart-summary-line.cart-total
+                            span.label Total:
+                            span.value &pound;200.00 (tax incl.)
+                      #block-reassurance
+                        ul
+                          li
+                            .block-reassurance-item
+                              img(src='img/product/check1.png' alt='Security policy (edit with Customer reassurance module)')
+                              span Security policy (edit with Customer reassurance module)
+                          li
+                            .block-reassurance-item
+                              img(src='img/product/check2.png' alt='Delivery policy (edit with Customer reassurance module)')
+                              span Delivery policy (edit with Customer reassurance module)
+                          li
+                            .block-reassurance-item
+                              img(src='img/product/check3.png' alt='Return policy (edit with Customer reassurance module)')
+                              span Return policy (edit with Customer reassurance module)
+
+
+      script.
+          document.querySelectorAll('.next-step').forEach(btn =>  {
+            btn.addEventListener('click',async function () {
+              const nextStep = this.dataset.nextStep;
+              const currentStep = this.dataset.currentStep;
+              const activeClass = this.dataset.activeClass;
+              const inactiveClass = this.dataset.inactiveClass;
+              console.log("form",);
+              console.log("activeStep",activeClass,"inactiveStep",inactiveClass);
+              console.log('nextStep',nextStep,document.querySelector(`.${nextStep}`),currentStep);
+              if (nextStep && currentStep) {
+                $(`.${nextStep}`).css('display','block');
+                $(`.${currentStep}`).css('display','none');
+                $(`.${activeClass}`).addClass('active');
+                $(`.${inactiveClass}`).removeClass('active');
+               
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                const url = $(`.${currentStep} form`).attr('data-action')
+                const phone = $("#phone").val();
+                let country = "";
+                let state = "";
+                let city = "";
+                let address = "";
+                let pincode = "";
+                if(currentStep == 'address'){
+                   country = $("#country").val();
+                   state = $("#state").val();
+                   city = $("#city").val();
+                   address = $("#address").val();
+                   pincode = $("#pincode").val();
+
+                }
+                await fetch('/checkout',{
+                  method:"POST",
+                  headers:{
+                    'Content-Type':"application/json",
+                  },
+                  
+                  body:JSON.stringify({
+                    phone:phone,
+                    country:country,
+                    state:state,
+                    city:city,
+                    address:address,
+                    info:currentStep,
+                    pincode : pincode
+                  })
+                }).then(res=>{
+                  console.log("res,",res);
+                })
+              }
+            });
+          });

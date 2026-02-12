@@ -1,0 +1,93 @@
+extends ../layouts/app
+
+block content
+  .container
+    .page-inner
+      .page-header
+        h3.fw-bold.mb-3 Products
+        ul.breadcrumbs.mb-3
+          li.nav-home
+            a(href='#')
+              i.icon-home
+          li.separator
+            i.icon-arrow-right
+          li.nav-item
+            a(href='#') Product
+          li.separator
+            i.icon-arrow-right
+          li.nav-item
+            a(href='#') Create
+
+      .row
+        .col-md-12
+          .card
+            .card-header
+              .card-title Product Create
+
+            .card-body
+            form(action = "/admin/products/store" method= 'POST' enctype = 'multipart/form-data')
+              .row
+                .col-md-6.col-lg-6
+                  .form-group
+                    label(for='product_name') Product Name
+                    input#product_name.form-control(type='text' placeholder='Enter Product Name' name="name")
+                    if(errors.name)
+                      small.form-text.text-muted= errors.name
+                .col-md-6.col-lg-6
+                  .form-group
+                    label(for='category') Category
+                    select#category.form-control(name='category')
+                      option Select Category
+                       each value in category
+                         option(value = value.id)= value.name
+                    if(errors.category)
+                      small.form-text.text-muted= errors.category
+                .col-md-6.col-lg-6
+                  .form-group
+                    label(for='sku') SKU
+                    input#sku.form-control(type='text' placeholder='Enter Product SKU' name="sku")
+                    if(errors.sku)
+                      small.form-text.text-muted= errors.sku
+                .col-md-6.col-lg-6
+                  .form-group
+                    label(for='quantity') Quantity
+                    input#quantity.form-control(type='number' placeholder='Enter Product Quantity' name="quantity")
+                    if(errors.quantity)
+                      small.form-text.text-muted= errors.quantity
+                .col-md-6.col-lg-6
+                  .form-group
+                    label(for='price') Price
+                    input#price.form-control(type='text' placeholder='Enter Product Price' name="price")
+                    if(errors.price)
+                      small.form-text.text-muted= errors.price
+                .col-md-6.col-lg-6
+                  .form-group
+                    label(for='sale_price') Sale Price
+                    input#sale_price.form-control(type='text' placeholder='Enter Product Sale Price' name="sale_price")
+                    if(errors.sale_price)
+                      small.form-text.text-muted= errors.sale_price
+                .col-md-6.col-lg-6
+                  .form-group
+                    label(for='status') Status
+                    select#status.form-control(name = 'status')
+                      option select
+                      option(value = 1) active 
+                      option(value = 2 ) inactive
+                    if(errors.status)
+                      small.form-text.text-muted= errors.status
+                .col-md-6.col-lg-6
+                  .form-group
+                    label(for='images') Images
+                    input#images.form-control(type='file' multiple placeholder='Enter Product Sale Price' name="images")
+                    if(errors.images)
+                      small.form-text.text-muted= errors.images
+                .col-md-6.col-lg-6
+                  .form-group
+                    label(for='description') Product Description
+                    textarea#images.form-control( placeholder='Enter Product Description' name="description")
+                    if(errors.description)
+                      small.form-text.text-muted= errors.description
+                .card-action
+                  button.btn.btn-primary Submit
+                  | 
+                  a(class='btn btn-danger' href='/admin/products') Cancel

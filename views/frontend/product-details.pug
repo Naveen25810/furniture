@@ -1,0 +1,573 @@
+extends layouts/app
+block vars
+  - var bodyId = "product-detail";
+  - var bodyClass = ""
+block content
+  .main-content
+      #wrapper-site
+        #content-wrapper
+          #main
+            .page-home
+             
+              .container
+                .content
+                  .row
+                    .sidebar-3.sidebar-collection.col-lg-3.col-md-3.col-sm-4
+                      // category
+                      .sidebar-block
+                        .title-block Categories
+                        .block-content
+                          .cateTitle.hasSubCategory.open.level1
+                            span.arrow.collapse-icons.collapsed(data-toggle='collapse', data-target='#livingroom')
+                              i.zmdi.zmdi-minus
+                              i.zmdi.zmdi-plus
+                            a.cateItem(href='#') Living Room
+                            #livingroom.subCategory.collapse(aria-expanded='true', role='status')
+                              .cateTitle
+                                a.cateItem(href='#') Side Table
+                                #subCategory-fruits.subCategory.collapse(aria-expanded='true', role='status')
+                                  .cateTitle
+                                    a.cateItem(href='#') Side Table
+                                  .cateTitle
+                                    a.cateItem(href='#') FIREPLACE
+                                  .cateTitle
+                                    a.cateItem(href='#') FIREPLACE
+                                  .cateTitle
+                                    a.cateItem(href='#') floor lamp
+                                  .cateTitle
+                                    a.cateItem(href='#') ottoman
+                                  .cateTitle
+                                    a.cateItem(href='#') armchair
+                                  .cateTitle
+                                    a.cateItem(href='#') cushion
+                              .cateTitle
+                                a.cateItem(href='#') FIREPLACE
+                              .cateTitle
+                                a.cateItem(href='#') FIREPLACE
+                              .cateTitle
+                                a.cateItem(href='#') floor lamp
+                              .cateTitle
+                                a.cateItem(href='#') ottoman
+                              .cateTitle
+                                a.cateItem(href='#') armchair
+                              .cateTitle
+                                a.cateItem(href='#') cushion
+                          .cateTitle.hasSubCategory.open.level1
+                            span.arrow.collapsed.collapse-icons(data-toggle='collapse', data-target='#bathroom')
+                              i.zmdi.zmdi-minus
+                              i.zmdi.zmdi-plus
+                            a.cateItem(href='#') Bathroom
+                            #bathroom.subCategory.collapse
+                              .cateTitle
+                                a.cateItem(href='#') TOMATO
+                              .cateTitle
+                                a.cateItem(href='#') BROCCOLI
+                              .cateTitle
+                                a.cateItem(href='#') CABBAGE
+                              .cateTitle
+                                a.cateItem(href='#') CUCUMBER
+                              .cateTitle
+                                a.cateItem(href='#') EGGPLANT
+                          .cateTitle.hasSubCategory.open.level1
+                            span.arrow.collapsed.collapse-icons(data-toggle='collapse', data-target='#diningroom')
+                              i.zmdi.zmdi-minus
+                              i.zmdi.zmdi-plus
+                            a.cateItem(href='#') Dining Rooom
+                            #diningroom.subCategory.collapse(aria-expanded='true', role='status')
+                              .cateTitle
+                                a.cateItem(href='#') DRY BREAD
+                              .cateTitle
+                                a.cateItem(href='#') BREAD SLICES
+                              .cateTitle
+                                a.cateItem(href='#') FRENCH BREAD
+                              .cateTitle
+                                a.cateItem(href='#') BLACK BREAD
+                          .cateTitle.hasSubCategory.open.level1
+                            span.arrow.collapsed.collapse-icons(data-toggle='collapse', data-target='#bedroom')
+                              i.zmdi.zmdi-minus
+                              i.zmdi.zmdi-plus
+                            a.cateItem(href='#') BedRoom
+                            #bedroom.subCategory.collapse(aria-expanded='true', role='status')
+                              .cateTitle
+                                a.cateItem(href='#') ORANGE JUICES
+                              .cateTitle
+                                a.cateItem(href='#') TOMATO JUICES
+                              .cateTitle
+                                a.cateItem(href='#') APPLE JUICES
+                          .cateTitle.hasSubCategory.open.level1
+                            span.arrow.collapsed.collapse-icons(data-toggle='collapse', data-target='#kitchen')
+                              i.zmdi.zmdi-minus
+                              i.zmdi.zmdi-plus
+                            a.cateItem(href='#') Kitchen
+                            #kitchen.subCategory.collapse(aria-expanded='true', role='status')
+                              .cateTitle
+                                a.cateItem(href='#') ORANGE JUICES
+                              .cateTitle
+                                a.cateItem(href='#') TOMATO JUICES
+                              .cateTitle
+                                a.cateItem(href='#') APPLE JUICES
+                      // best seller
+                      .sidebar-block
+                        .title-block
+                          | Best seller
+                        .product-content.tab-content
+                          .row
+                            .item.col-md-12
+                              .product-miniature.item-one.first-item.d-flex
+                                .thumbnail-container.border
+                                  a(href='product-detail.html')
+                                    img.img-fluid.image-cover(src='/img/product/1.jpg', alt='img')
+                                    img.img-fluid.image-secondary(src='/img/product/22.jpg', alt='img')
+                                .product-description
+                                  .product-groups
+                                    .product-title
+                                      a(href='product-detail.html') Nulla et justo augue
+                                    .rating
+                                      .star-content
+                                        .star
+                                        .star
+                                        .star
+                                        .star
+                                        .star
+                                    .product-group-price
+                                      .product-price-and-shipping
+                                        span.price &pound;28.08
+                            .item.col-md-12
+                              .product-miniature.item-one.first-item.d-flex
+                                .thumbnail-container.border
+                                  a(href='product-detail.html')
+                                    img.img-fluid.image-cover(src='/img/product/2.jpg', alt='img')
+                                    img.img-fluid.image-secondary(src='/img/product/11.jpg', alt='img')
+                                .product-description
+                                  .product-groups
+                                    .product-title
+                                      a(href='product-detail.html') Nulla et justo augue
+                                    .rating
+                                      .star-content
+                                        .star
+                                        .star
+                                        .star
+                                        .star
+                                        .star
+                                    .product-group-price
+                                      .product-price-and-shipping
+                                        span.price &pound;31.08
+                            .item.col-md-12
+                              .product-miniature.item-one.first-item.d-flex
+                                .thumbnail-container.border
+                                  a(href='product-detail.html')
+                                    img.img-fluid.image-cover(src='/img/product/3.jpg', alt='img')
+                                    img.img-fluid.image-secondary(src='/img/product/14.jpg', alt='img')
+                                .product-description
+                                  .product-groups
+                                    .product-title
+                                      a(href='product-detail.html') Nulla et justo augue
+                                    .rating
+                                      .star-content
+                                        .star
+                                        .star
+                                        .star
+                                        .star
+                                        .star
+                                    .product-group-price
+                                      .product-price-and-shipping
+                                        span.price &pound;20.08
+                      // product tag
+                      .sidebar-block.product-tags
+                        .title-block
+                          | Product Tags
+                        .block-content
+                          ul.listSidebarBlog.list-unstyled
+                            li
+                              a(href='#', title='Show products matching tag Hot Trend') Hot Trend
+                            li
+                              a(href='#', title='Show products matching tag Jewelry') Jewelry
+                            li
+                              a(href='man.html', title='Show products matching tag Man') Man
+                            li
+                              a(href='#', title='Show products matching tag Party') Party
+                            li
+                              a(href='#', title='Show products matching tag SamSung') SamSung
+                            li
+                              a(href='#', title='Show products matching tag Shirt Dresses') Shirt Dresses
+                            li
+                              a(href='#', title='Show products matching tag Shoes') Shoes
+                            li
+                              a(href='#', title='Show products matching tag Summer') Summer
+                            li
+                              a(href='#', title='Show products matching tag Sweaters') Sweaters
+                            li
+                              a(href='#', title='Show products matching tag Winter') Winter
+                            li
+                              a(href='#', title='Show products matching tag Woman') Woman
+                    .col-sm-8.col-lg-9.col-md-9
+                      .main-product-detail
+                        h2= product.name
+                        .product-single.row
+                          .product-detail.col-xs-12.col-md-5.col-sm-5
+                            #content.page-content
+                              .images-container
+                                .js-qv-mask.mask.tab-content.border
+                                  #item1.tab-pane.fade.active.in.show
+                                    img(src='/img/product/1.jpg', alt='img')
+                                  #item2.tab-pane.fade
+                                    img(src='/img/product/2.jpg', alt='img')
+                                  #item3.tab-pane.fade
+                                    img(src='/img/product/3.jpg', alt='img')
+                                  #item4.tab-pane.fade
+                                    img(src='/img/product/5.jpg', alt='img')
+                                  .layer.hidden-sm-down(data-toggle='modal', data-target='#product-modal')
+                                    i.fa.fa-expand
+                                ul.product-tab.nav.nav-tabs.d-flex
+                                  li.active.col
+                                    a.active.show(href='#item1', data-toggle='tab', aria-expanded='true')
+                                      img(src='/img/product/1.jpg', alt='img')
+                                  li.col
+                                    a(href='#item2', data-toggle='tab')
+                                      img(src='/img/product/2.jpg', alt='img')
+                                  li.col
+                                    a(href='#item3', data-toggle='tab')
+                                      img(src='/img/product/3.jpg', alt='img')
+                                  li.col
+                                    a(href='#item4', data-toggle='tab')
+                                      img(src='/img/product/5.jpg', alt='img')
+                                #product-modal.modal.fade(role='dialog')
+                                  .modal-dialog
+                                    // Modal content
+                                    .modal-content
+                                      .modal-header
+                                        .modal-body
+                                          .product-detail
+                                            div
+                                              .images-container
+                                                .js-qv-mask.mask.tab-content
+                                                  #modal-item1.tab-pane.fade.active.in.show
+                                                    img(src='/img/product/1.jpg', alt='img')
+                                                  #modal-item2.tab-pane.fade
+                                                    img(src='/img/product/2.jpg', alt='img')
+                                                  #modal-item3.tab-pane.fade
+                                                    img(src='/img/product/3.jpg', alt='img')
+                                                  #modal-item4.tab-pane.fade
+                                                    img(src='/img/product/5.jpg', alt='img')
+                                                ul.product-tab.nav.nav-tabs
+                                                  li.active
+                                                    a.active.show(href='#modal-item1', data-toggle='tab')
+                                                      img(src='/img/product/1.jpg', alt='img')
+                                                  li
+                                                    a(href='#modal-item2', data-toggle='tab')
+                                                      img(src='/img/product/2.jpg', alt='img')
+                                                  li
+                                                    a(href='#modal-item3', data-toggle='tab')
+                                                      img(src='/img/product/3.jpg', alt='img')
+                                                  li
+                                                    a(href='#modal-item4', data-toggle='tab')
+                                                      img(src='/img/product/5.jpg', alt='img')
+                          .product-info.col-xs-12.col-md-7.col-sm-7
+                            .detail-description
+                              .price-del
+                                span.price= `$${product.price}`
+                                span.float-right
+                                  span.availb Availability: 
+                                  span.check
+                                    i.fa.fa-check-square-o(aria-hidden='true')
+                                    | IN STOCK
+                              p.description= product.description
+                              .option.has-border.d-lg-flex.size-color
+                                .size
+                                  span.size size :
+                                  select
+                                    option(value='') Choose your size
+                                    option(value='') M
+                                    option(value='') l
+                                    option(value='') xl
+                                .colors
+                                  b.title Color : 
+                                  span.blue
+                                  span.yellow
+                                  span.pink
+                                  span.green
+                                  span.brown
+                                  span.red
+                              .has-border.cart-area
+                                .product-quantity
+                                  .qty
+                                    .input-group
+                                      .quantity
+                                        span.control-label QTY : 
+                                        input#quantity_wanted.input-group.form-control(type='text', name='qty', value='1')
+                                        span.input-group-btn-vertical
+                                          button.btn.btn-touchspin.js-touchspin.bootstrap-touchspin-up(type='button')
+                                            | +
+                                          button.btn.btn-touchspin.js-touchspin.bootstrap-touchspin-down(type='button')
+                                            | -
+                                      span.add
+                                        button.btn.btn-primary.add-to-cart.add-item(data-button-action='add-to-cart', type='submit')
+                                          i.fa.fa-shopping-cart(aria-hidden='true')
+                                          span Add to cart
+                                        a.addToWishlist(href='#')
+                                          i.fa.fa-heart(aria-hidden='true')
+                                .clearfix
+                                p.product-minimal-quantity
+                              .d-flex2.has-border
+                                .btn-group
+                                  a(href='#')
+                                    i.zmdi.zmdi-share
+                                    span Share
+                                  a.email(href='#')
+                                    i.fa.fa-envelope(aria-hidden='true')
+                                    span SEN TO A FRIEND
+                                  a.print(href='#')
+                                    i.zmdi.zmdi-print
+                                    span Print
+                              .rating-comment.has-border.d-flex
+                                .review-description.d-flex
+                                  span REVIEW :
+                                  .rating
+                                    .star-content
+                                      .star
+                                      .star
+                                      .star
+                                      .star
+                                      .star
+                                .read.after-has-border
+                                  a(href='#review')
+                                    i.fa.fa-commenting-o.color(aria-hidden='true')
+                                    span READ REVIEWS (3)
+                                .apen.after-has-border
+                                  a(href='#review')
+                                    i.fa.fa-pencil.color(aria-hidden='true')
+                                    span WRITE A REVIEW
+                              .content
+                                p
+                                  | SKU :
+                                  span.content2
+                                    a(href='#')= product.sku
+                                p
+                                  | Categories :
+                                  span.content2
+                                    a(href='#') Clothing
+                                    | ,
+                                    a(href='#') Men&apos;s Jackets
+                                p
+                                  | tags :
+                                  span.content2
+                                    a(href='#') Jacket
+                                    | ,
+                                    a(href='#') Overcoat
+                                    | ,
+                                    a(href='#') Luxury
+                                    | ,
+                                    a(href='#') men
+                                    | ,
+                                    a(href='#') summer
+                                    | ,
+                                    a(href='#') autumn
+                        | &#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;
+                        .review
+                          ul.nav.nav-tabs
+                            li.active
+                              a.active.show(data-toggle='tab', href='#description') Description
+                            li
+                              a(data-toggle='tab', href='#tag') Product Tags
+                            li
+                              a(data-toggle='tab', href='#review') Reviews (2)
+                          | &#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;
+                          .tab-content
+                            #description.tab-pane.fade.in.active.show
+                              p= product.description
+                            | &#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;
+                            #review.tab-pane.fade
+                              .spr-form
+                                .user-comment
+                                  .spr-review
+                                    .spr-review-header
+                                      span.spr-review-header-byline
+                                        strong Peter Capidal
+                                        |  -
+                                        span Apr 14, 2018
+                                      .rating
+                                        .star-content
+                                          .star
+                                          .star
+                                          .star
+                                          .star
+                                          .star
+                                    .spr-review-content
+                                      p.spr-review-content-body
+                                        | In feugiat venenatis enim, non finibus metus bibendum
+                                        | eu. Proin massa justo, eleifend fermentum varius
+                                        | quis, semper gravida quam. Cras nec enim sed
+                                        | lacus viverra luctus. Nunc quis accumsan mauris.
+                                        | Aliquam fermentum sit amet est id scelerisque.
+                                        | Nam porta risus metus.
+                                  .spr-review.preview2
+                                    .spr-review-header
+                                      span.spr-review-header-byline
+                                        strong David James
+                                        |  -
+                                        span Apr 13, 2018
+                                      .rating
+                                        .star-content
+                                          .star
+                                          .star
+                                          .star
+                                          .star
+                                          .star
+                                    .spr-review-content
+                                      p.spr-review-content-body
+                                        | In feugiat venenatis enim, non finibus metus bibendum
+                                        | eu. Proin massa justo, eleifend fermentum varius
+                                        | quis, semper gravida quam. Cras nec enim sed
+                                        | lacus viverra luctus. Nunc quis accumsan mauris.
+                                        | Aliquam fermentum sit amet est id scelerisque.
+                                        | Nam porta risus metus.
+                              form.new-review-form(method='post', action='#')
+                                input(type='hidden', name='review[rating]', value='3')
+                                input(type='hidden', name='product_id')
+                                h3.spr-form-title Write a review
+                                fieldset
+                                  .spr-form-review-rating
+                                    label.spr-form-label Your Rating
+                                    fieldset.ratings
+                                      input#star5(type='radio', name='rating', value='5')
+                                      label.full(for='star5', title='Awesome - 5 stars')
+                                      input#star4half(type='radio', name='rating', value='4 and a half')
+                                      input#star4(type='radio', name='rating', value='4')
+                                      label.full(for='star4', title='Pretty good - 4 stars')
+                                      input#star3half(type='radio', name='rating', value='3 and a half')
+                                      input#star3(type='radio', name='rating', value='3')
+                                      label.full(for='star3', title='Meh - 3 stars')
+                                      input#star2half(type='radio', name='rating', value='2 and a half')
+                                      input#star2(type='radio', name='rating', value='2')
+                                      label.full(for='star2', title='Kinda bad - 2 stars')
+                                      input#star1half(type='radio', name='rating', value='1 and a half')
+                                      input#star1(type='radio', name='rating', value='1')
+                                      label.full(for='star1', title='Sucks big time - 1 star')
+                                      input#starhalf(type='radio', name='rating', value='half')
+                                fieldset.spr-form-contact
+                                  .spr-form-contact-name
+                                    input.spr-form-input.spr-form-input-text.form-control(value='', placeholder='Enter your name')
+                                  .spr-form-contact-email
+                                    input.spr-form-input.spr-form-input-email.form-control(value='', placeholder='Enter your email')
+                                fieldset
+                                  .spr-form-review-body
+                                    .spr-form-input
+                                      textarea.spr-form-input-textarea(rows='10', placeholder='Write your comments here')
+                                .submit
+                                  input#submitComment.btn.btn-default(type='submit', name='addComment', value='Submit Review')
+                            #tag.tab-pane.fade.in
+                              p
+                                | Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do
+                                | eiusmod tempor incididunt ut labore et dolore magna aliqua.Lorem
+                                | ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod
+                                | tempor incididunt ut labore et dolore magna aliqua.
+                              p
+                                | Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do
+                                | eiusmod tempor incididunt ut labore et dolore magna aliqua.Lorem
+                                | ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod
+                                | tempor incididunt ut labore et dolore magna aliqua.
+                        .related
+                          .title-tab-content.text-center
+                            .title-product.justify-content-start
+                              h2 Related Products
+                          .tab-content
+                            .row
+                              .item.text-center.col-md-4
+                                .product-miniature.js-product-miniature.item-one.first-item
+                                  .thumbnail-container.border.border
+                                    a(href='product-detail.html')
+                                      img.img-fluid.image-cover(src='img/product/1.jpg', alt='img')
+                                      img.img-fluid.image-secondary(src='img/product/22.jpg', alt='img')
+                                    .highlighted-informations
+                                      .variant-links
+                                        a.color.beige(href='#', title='Beige')
+                                        a.color.orange(href='#', title='Orange')
+                                        a.color.green(href='#', title='Green')
+                                  .product-description
+                                    .product-groups
+                                      .product-title
+                                        a(href='product-detail.html') Nulla et justo non augue
+                                      .rating
+                                        .star-content
+                                          .star
+                                          .star
+                                          .star
+                                          .star
+                                          .star
+                                      .product-group-price
+                                        .product-price-and-shipping
+                                          span.price &pound;28.08
+                                    .product-buttons.d-flex.justify-content-center
+                                      form.formAddToCart(action='#', method='post')
+                                        a.add-to-cart(href='#', data-button-action='add-to-cart')
+                                          i.fa.fa-shopping-cart(aria-hidden='true')
+                                      a.addToWishlist(href='#', data-rel='1', onclick='')
+                                        i.fa.fa-heart(aria-hidden='true')
+                                      a.quick-view.hidden-sm-down(href='#', data-link-action='quickview')
+                                        i.fa.fa-eye(aria-hidden='true')
+                              .item.text-center.col-md-4
+                                .product-miniature.js-product-miniature.item-one.first-item
+                                  .thumbnail-container.border
+                                    a(href='product-detail.html')
+                                      img.img-fluid.image-cover(src='img/product/2.jpg', alt='img')
+                                      img.img-fluid.image-secondary(src='img/product/11.jpg', alt='img')
+                                    .highlighted-informations
+                                      .variant-links
+                                        a.color.beige(href='#', title='Beige')
+                                        a.color.orange(href='#', title='Orange')
+                                        a.color.green(href='#', title='Green')
+                                  .product-description
+                                    .product-groups
+                                      .product-title
+                                        a(href='product-detail.html') Nulla et justo non augue
+                                      .rating
+                                        .star-content
+                                          .star
+                                          .star
+                                          .star
+                                          .star
+                                          .star
+                                      .product-group-price
+                                        .product-price-and-shipping
+                                          span.price &pound;31.08
+                                    .product-buttons.d-flex.justify-content-center
+                                      form.formAddToCart(action='#', method='post')
+                                        a.add-to-cart(href='#', data-button-action='add-to-cart')
+                                          i.fa.fa-shopping-cart(aria-hidden='true')
+                                      a.addToWishlist(href='#', data-rel='1', onclick='')
+                                        i.fa.fa-heart(aria-hidden='true')
+                                      a.quick-view.hidden-sm-down(href='#', data-link-action='quickview')
+                                        i.fa.fa-eye(aria-hidden='true')
+                              .item.text-center.col-md-4
+                                .product-miniature.js-product-miniature.item-one.first-item
+                                  .thumbnail-container.border
+                                    a(href='product-detail.html')
+                                      img.img-fluid.image-cover(src='img/product/3.jpg', alt='img')
+                                      img.img-fluid.image-secondary(src='img/product/14.jpg', alt='img')
+                                    .highlighted-informations
+                                      .variant-links
+                                        a.color.beige(href='#', title='Beige')
+                                        a.color.orange(href='#', title='Orange')
+                                        a.color.green(href='#', title='Green')
+                                  .product-description
+                                    .product-groups
+                                      .product-title
+                                        a(href='product-detail.html') Nulla et justo non augue
+                                      .rating
+                                        .star-content
+                                          .star
+                                          .star
+                                          .star
+                                          .star
+                                          .star
+                                      .product-group-price
+                                        .product-price-and-shipping
+                                          span.price &pound;20.08
+                                    .product-buttons.d-flex.justify-content-center
+                                      form.formAddToCart(action='#', method='post')
+                                        a.add-to-cart(href='#', data-button-action='add-to-cart')
+                                          i.fa.fa-shopping-cart(aria-hidden='true')
+                                      a.addToWishlist(href='#', data-rel='1', onclick='')
+                                        i.fa.fa-heart(aria-hidden='true')
+                                      a.quick-view.hidden-sm-down(href='#', data-link-action='quickview')
+                                        i.fa.fa-eye(aria-hidden='true')

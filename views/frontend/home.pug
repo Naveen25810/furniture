@@ -1,0 +1,1019 @@
+extends layouts/app
+block vars
+  - var bodyId = "product-sidebar-left";
+  - var bodyClass = "product-grid-sidebar-left"
+block content
+  .main-content
+    #wrapper-site
+      #content-wrapper.full-width
+        #main
+          .page-home
+          
+            .container
+              .content
+                .row
+                  .sidebar-3.sidebar-collection.col-lg-3.col-md-4.col-sm-4
+                    // category menu
+                    .sidebar-block
+                      .title-block Categories
+                      .block-content
+                       each parentCat in parentCategory
+                        .cateTitle.hasSubCategory.open.level1
+                          span.arrow.collapsed.collapse-icons(
+                              role="status" 
+                              aria-expanded="false" 
+                              data-target=`#${parentCat.slug}` 
+                              data-toggle="collapse"
+                              )
+                              i.zmdi.zmdi-minus
+                              i.zmdi.zmdi-plus
+                          a.cateItem(href=`/?category=${parentCat.slug}`)= parentCat.name
+                          .subCategory.collapse(
+                            role="status" 
+                            aria-expanded="true"
+                            id = `${parentCat.slug}`
+                            )
+                        
+                            each subCate in subCategory
+                              if subCate.is_parent._id.toString() === parentCat._id.toString()
+                                .cateTitle
+                                  a.cateItem(href="#")= subCate.name
+                    // best seller
+                    .sidebar-block
+                      .title-block Catalog
+                      .new-item-content
+                        h3.title-product categories
+                        ul.scroll-product
+                          each subCate in subCategory
+                            li
+                              label.check
+                                input(type="checkbox")
+                                span.checkmark
+                              a(href=`/?category=${subCate.slug}`)
+                                b= subCate.name
+                                span.quantity (30)
+                          
+                      .new-item-content
+                        h3.title-product Manufacture
+                        ul.scroll-product
+                          each brand in brands
+                            li
+                              label.check
+                                input(type="checkbox")
+                                span.checkmark
+                              a(href="#")
+                                b= brand.name
+                                span.quantity (30)
+                          
+                      .tiva-filter-price.new-item-content.sidebar-block
+                        h3.title-product By Price
+                        .block(id="block_price_filter")
+                          .block-content
+                            #slider-range.tiva-filter
+                              .filter-itemprice-filter
+                                .layout-slider
+                                  input#price-filter(
+                                    value="0;100" 
+                                    name="price"
+                                    )
+                                .layout-slider-settings
+                      .sidebar-block.by-color
+                        h3.title-product By Color
+                        div
+                          span.left
+                            label.color-item1
+                            a(href="#")
+                              span
+                                | Blue
+                                span (30)
+                          span.right
+                            label.color-item2
+                            a(href="#")
+                              span
+                                | Green
+                                span (30)
+                        div
+                          span.left
+                            label.color-item3
+                            a(href="#")
+                              span
+                                | Yellow
+                                span (30)
+                          span.right
+                            label.color-item4
+                            a(href="#")
+                              span
+                                | Brown
+                                span (30)
+                        div
+                          span.left
+                            label.color-item5
+                            a(href="#")
+                              span
+                                | Pink
+                                span (30)
+                          span.right
+                            label.color-item6
+                            a(href="#")
+                              span
+                                | Red
+                                span (30)
+                    // product tag
+                    .sidebar-block.product-tags
+                      .title-block Product Tags
+                      .block-content
+                        ul.listSidebarBlog.list-unstyled
+                          li
+                            a(
+                              title="Show products matching tag Hot Trend" 
+                              href="#"
+                              ) Hot Trend
+                          li
+                            a(
+                              title="Show products matching tag Jewelry" 
+                              href="#"
+                              ) Jewelry
+                          li
+                            a(
+                              title="Show products matching tag Man" 
+                              href="man.html"
+                              ) Man
+                          li
+                            a(
+                              title="Show products matching tag Party" 
+                              href="#"
+                              ) Party
+                          li
+                            a(
+                              title="Show products matching tag SamSung" 
+                              href="#"
+                              ) SamSung
+                          li
+                            a(
+                              title="Show products matching tag Shirt Dresses" 
+                              href="#"
+                              ) Shirt Dresses
+                          li
+                            a(
+                              title="Show products matching tag Shoes" 
+                              href="#"
+                              ) Shoes
+                          li
+                            a(
+                              title="Show products matching tag Summer" 
+                              href="#"
+                              ) Summer
+                          li
+                            a(
+                              title="Show products matching tag Sweaters" 
+                              href="#"
+                              ) Sweaters
+                          li
+                            a(
+                              title="Show products matching tag Winter" 
+                              href="#"
+                              ) Winter
+                          li
+                            a(
+                              title="Show products matching tag Woman" 
+                              href="#"
+                              ) Woman
+                  .col-sm-8.col-lg-9.col-md-8.product-container
+                    h1 Lingving Room
+                    .js-product-list-top.firt.nav-top
+                      .d-flex.justify-content-around.row
+                        .col.col-xs-12
+                          ul.nav.nav-tabs
+                            li
+                              a.active.show.fa.fa-th-large(
+                                data-toggle="tab" 
+                                href="#grid"
+                                )
+                            li
+                              a.fa.fa-list-ul(
+                                data-toggle="tab" 
+                                href="#list"
+                                )
+                          .hidden-sm-down.total-products
+                            p There are 12 products.
+                        .col.col-xs-12
+                          .d-flex.sort-by-row.justify-content-lg-end.justify-content-md-end
+                            .products-sort-order.dropdown
+                              select.select-title#sortBy
+                                option(value="") Sort by
+                                option(value="name_a-z" selected= (query.sort === 'name_a-z')) Name, A to Z
+                                option(value="name_z-a" selected= (query.sort === 'name_z-a')) Name, Z to A
+                                option(value="pice_low_to_high" selected= (query.sort === 'pice_low_to_high')) Price, low to high
+                                option(value="pice_high_to_low" selected= (query.sort === 'pice_high_to_low')) Price, high to low
+                    .tab-content.product-items
+                      #grid.related.tab-pane.fade.in.active.show
+                        .row
+                          if products.length == 0
+                            p No products found
+                          else
+                            each product in products
+                              .item.text-center.col-md-4
+                                .product-miniature.js-product-miniature.item-one.first-item
+                                  .thumbnail-container.border
+                                    a(href=`/product-details/${product.slug}`)
+                                      img.img-fluid.image-cover(
+                                        alt="img" 
+                                        src=`/admin/upload/images/products/${product.image[0]}`
+                                        )
+                                      img.img-fluid.image-secondary(
+                                        alt="img" 
+                                        src=`/admin/upload/images/products/${product.image[1]}`
+                                        )
+                                    .highlighted-informations
+                                      .variant-links
+                                        a.color.beige(
+                                          title="Beige" 
+                                          href="#"
+                                          )
+                                        a.color.orange(
+                                          title="Orange" 
+                                          href="#"
+                                          )
+                                        a.color.green(
+                                          title="Green" 
+                                          href="#"
+                                          )
+                                  .product-description
+                                    .product-groups
+                                      .product-title
+                                        a(href=`/product-details/${product.slug}`)= product.name
+                                      .rating
+                                        .star-content
+                                          .star
+                                          .star
+                                          .star
+                                          .star
+                                          .star
+                                      .product-group-price
+                                        .product-price-and-shipping
+                                          span.price= `$${product.price}`
+                                    .product-buttons.d-flex.justify-content-center
+                                      form.formAddToCart(
+                                        method="post" 
+                                        action="#"
+                                        )
+                                        input(
+                                          value="1" 
+                                          name="id_product" 
+                                          type="hidden"
+                                          )
+                                        a.add-to-cart(
+                                          data-button-action="add-to-cart"
+                                          data-product-id= product._id
+                                          data-product-image=`/admin/upload/images/products/${product.image[0]}`
+                                          data-product-name= product.name
+                                          data-product-price= product.price
+                                          href="#"
+                                          )
+                                          i.fa.fa-shopping-cart(aria-hidden="true")
+                                      a.addToWishlist(
+                                        data-product-id= product._id 
+                                        href="#"
+                                        id= "add-to-wishlist"
+                                        )
+                                        i.fa.fa-heart(aria-hidden="true")
+                                      a.quick-view.hidden-sm-down(
+                                        data-link-action="quickview" 
+                                        href="#"
+                                        )
+                                        i.fa.fa-eye(aria-hidden="true")
+                          
+                      #list.related.tab-pane.fade
+                        .row
+                          .item.col-md-12
+                            .product-miniature.item-one.first-item
+                              .row
+                                .col-md-4
+                                  .thumbnail-container.border
+                                    a(href="product-detail.html")
+                                      img.img-fluid.image-cover(
+                                        alt="img" 
+                                        src="img/product/1.jpg"
+                                        )
+                                      img.img-fluid.image-secondary(
+                                        alt="img" 
+                                        src="img/product/22.jpg"
+                                        )
+                                .col-md-8
+                                  .product-description
+                                    .product-groups
+                                      .product-title
+                                        a(href="product-detail.html") Nulla et justo non augue
+                                        span.info-stock
+                                          i.fa.fa-check-square-o(aria-hidden="true")
+                                          | In Stock
+                                      .rating
+                                        .star-content
+                                          .star
+                                          .star
+                                          .star
+                                          .star
+                                          .star
+                                      .product-group-price
+                                        .product-price-and-shipping
+                                          span.price £28.08
+                                      .discription
+                                        | Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam ultricies eget velit vitae bibendum. Cras condimentum libero
+                                        |   a lectus ultricies...
+                                    .product-buttons.d-flex
+                                      form.formAddToCart(
+                                        method="post" 
+                                        action="#"
+                                        )
+                                        a.add-to-cart(
+                                          data-button-action="add-to-cart" 
+                                          href="#"
+                                          )
+                                          i.fa.fa-shopping-cart(aria-hidden="true")
+                                          | Add to cart
+                                      a.addToWishlist(
+                                        onclick="" 
+                                        data-rel="1" 
+                                        href="#"
+                                        )
+                                        i.fa.fa-heart(aria-hidden="true")
+                                      a.quick-view.hidden-sm-down(
+                                        data-link-action="quickview" 
+                                        href="#"
+                                        )
+                                        i.fa.fa-eye(aria-hidden="true")
+                          .item.col-md-12
+                            .product-miniature.js-product-miniature.item-one.first-item
+                              .row
+                                .col-md-4
+                                  .thumbnail-container.border
+                                    a(href="product-detail.html")
+                                      img.img-fluid.image-cover(
+                                        alt="img" 
+                                        src="img/product/2.jpg"
+                                        )
+                                      img.img-fluid.image-secondary(
+                                        alt="img" 
+                                        src="img/product/11.jpg"
+                                        )
+                                .col-md-8
+                                  .product-description
+                                    .product-groups
+                                      .product-title
+                                        a(href="product-detail.html") Nulla et justo non augue
+                                        span.info-stock
+                                          i.fa.fa-check-square-o(aria-hidden="true")
+                                          | In Stock
+                                      .rating
+                                        .star-content
+                                          .star
+                                          .star
+                                          .star
+                                          .star
+                                          .star
+                                      .product-group-price
+                                        .product-price-and-shipping
+                                          span.price £31.08
+                                      .discription
+                                        | Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam ultricies eget velit vitae bibendum. Cras condimentum libero
+                                        |   a lectus ultricies...
+                                    .product-buttons.d-flex
+                                      form.formAddToCart(
+                                        method="post" 
+                                        action="#"
+                                        )
+                                        a.add-to-cart(
+                                          data-button-action="add-to-cart" 
+                                          href="#"
+                                          )
+                                          i.fa.fa-shopping-cart(aria-hidden="true")
+                                          | Add to cart
+                                      a.addToWishlist(
+                                        onclick="" 
+                                        data-rel="1" 
+                                        href="#"
+                                        )
+                                        i.fa.fa-heart(aria-hidden="true")
+                                      a.quick-view.hidden-sm-down(
+                                        data-link-action="quickview" 
+                                        href="#"
+                                        )
+                                        i.fa.fa-eye(aria-hidden="true")
+                          .item.col-md-12
+                            .product-miniature.js-product-miniature.item-one.first-item
+                              .row
+                                .col-md-4
+                                  .thumbnail-container.border
+                                    a(href="product-detail.html")
+                                      img.img-fluid.image-cover(
+                                        alt="img" 
+                                        src="img/product/3.jpg"
+                                        )
+                                      img.img-fluid.image-secondary(
+                                        alt="img" 
+                                        src="img/product/14.jpg"
+                                        )
+                                .col-md-8
+                                  .product-description
+                                    .product-groups
+                                      .product-title
+                                        a(href="product-detail.html") Nulla et justo non augue
+                                        span.info-stock
+                                          i.fa.fa-check-square-o(aria-hidden="true")
+                                          | In Stock
+                                      .rating
+                                        .star-content
+                                          .star
+                                          .star
+                                          .star
+                                          .star
+                                          .star
+                                      .product-group-price
+                                        .product-price-and-shipping
+                                          span.price £20.08
+                                      .discription
+                                        | Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam ultricies eget velit vitae bibendum. Cras condimentum libero
+                                        |   a lectus ultricies...
+                                    .product-buttons.d-flex
+                                      form.formAddToCart(
+                                        method="post" 
+                                        action="#"
+                                        )
+                                        a.add-to-cart(
+                                          data-button-action="add-to-cart" 
+                                          href="#"
+                                          )
+                                          i.fa.fa-shopping-cart(aria-hidden="true")
+                                          | Add to cart
+                                      a.addToWishlist(
+                                        onclick="" 
+                                        data-rel="1" 
+                                        href="#"
+                                        )
+                                        i.fa.fa-heart(aria-hidden="true")
+                                      a.quick-view.hidden-sm-down(
+                                        data-link-action="quickview" 
+                                        href="#"
+                                        )
+                                        i.fa.fa-eye(aria-hidden="true")
+                          .item.col-md-12
+                            .product-miniature.js-product-miniature.item-one.first-item
+                              .row
+                                .col-md-4
+                                  .thumbnail-container.border
+                                    a(href="product-detail.html")
+                                      img.img-fluid.image-cover(
+                                        alt="img" 
+                                        src="img/product/5.jpg"
+                                        )
+                                      img.img-fluid.image-secondary(
+                                        alt="img" 
+                                        src="img/product/11.jpg"
+                                        )
+                                .col-md-8
+                                  .product-description
+                                    .product-groups
+                                      .product-title
+                                        a(href="product-detail.html") Nulla et justo non augue
+                                        span.info-stock
+                                          i.fa.fa-check-square-o(aria-hidden="true")
+                                          | In Stock
+                                      .rating
+                                        .star-content
+                                          .star
+                                          .star
+                                          .star
+                                          .star
+                                          .star
+                                      .product-group-price
+                                        .product-price-and-shipping
+                                          span.price £32.98
+                                      .discription
+                                        | Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam ultricies eget velit vitae bibendum. Cras condimentum libero
+                                        |   a lectus ultricies...
+                                    .product-buttons.d-flex
+                                      form.formAddToCart(
+                                        method="post" 
+                                        action="#"
+                                        )
+                                        a.add-to-cart(
+                                          data-button-action="add-to-cart" 
+                                          href="#"
+                                          )
+                                          i.fa.fa-shopping-cart(aria-hidden="true")
+                                          | Add to cart
+                                      a.addToWishlist(
+                                        onclick="" 
+                                        data-rel="1" 
+                                        href="#"
+                                        )
+                                        i.fa.fa-heart(aria-hidden="true")
+                                      a.quick-view.hidden-sm-down(
+                                        data-link-action="quickview" 
+                                        href="#"
+                                        )
+                                        i.fa.fa-eye(aria-hidden="true")
+                          .item.col-md-12
+                            .product-miniature.js-product-miniature.item-one.first-item
+                              .row
+                                .col-md-4
+                                  .thumbnail-container.border
+                                    a(href="product-detail.html")
+                                      img.img-fluid.image-cover(
+                                        alt="img" 
+                                        src="img/product/8.jpg"
+                                        )
+                                      img.img-fluid.image-secondary(
+                                        alt="img" 
+                                        src="img/product/14.jpg"
+                                        )
+                                .col-md-8
+                                  .product-description
+                                    .product-groups
+                                      .product-title
+                                        a(href="product-detail.html") Nulla et justo non augue
+                                        span.info-stock
+                                          i.fa.fa-check-square-o(aria-hidden="true")
+                                          | In Stock
+                                      .rating
+                                        .star-content
+                                          .star
+                                          .star
+                                          .star
+                                          .star
+                                          .star
+                                      .product-group-price
+                                        .product-price-and-shipping
+                                          span.price £34.54
+                                      .discription
+                                        | Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam ultricies eget velit vitae bibendum. Cras condimentum libero
+                                        |   a lectus ultricies...
+                                    .product-buttons.d-flex
+                                      form.formAddToCart(
+                                        method="post" 
+                                        action="#"
+                                        )
+                                        a.add-to-cart(
+                                          data-button-action="add-to-cart" 
+                                          href="#"
+                                          )
+                                          i.fa.fa-shopping-cart(aria-hidden="true")
+                                          | Add to cart
+                                      a.addToWishlist(
+                                        onclick="" 
+                                        data-rel="1" 
+                                        href="#"
+                                        )
+                                        i.fa.fa-heart(aria-hidden="true")
+                                      a.quick-view.hidden-sm-down(
+                                        data-link-action="quickview" 
+                                        href="#"
+                                        )
+                                        i.fa.fa-eye(aria-hidden="true")
+                          .item.col-md-12
+                            .product-miniature.js-product-miniature.item-one.first-item
+                              .row
+                                .col-md-4
+                                  .thumbnail-container.border
+                                    a(href="product-detail.html")
+                                      img.img-fluid.image-cover(
+                                        alt="img" 
+                                        src="img/product/11.jpg"
+                                        )
+                                      img.img-fluid.image-secondary(
+                                        alt="img" 
+                                        src="img/product/12.jpg"
+                                        )
+                                .col-md-8
+                                  .product-description
+                                    .product-groups
+                                      .product-title
+                                        a(href="product-detail.html") Nulla et justo non augue
+                                        span.info-stock
+                                          i.fa.fa-check-square-o(aria-hidden="true")
+                                          | In Stock
+                                      .rating
+                                        .star-content
+                                          .star
+                                          .star
+                                          .star
+                                          .star
+                                          .star
+                                      .product-group-price
+                                        .product-price-and-shipping
+                                          span.price £21.08
+                                      .discription
+                                        | Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam ultricies eget velit vitae bibendum. Cras condimentum libero
+                                        |   a lectus ultricies...
+                                    .product-buttons.d-flex
+                                      form.formAddToCart(
+                                        method="post" 
+                                        action="#"
+                                        )
+                                        a.add-to-cart(
+                                          data-button-action="add-to-cart" 
+                                          href="#"
+                                          )
+                                          i.fa.fa-shopping-cart(aria-hidden="true")
+                                          | Add to cart
+                                      a.addToWishlist(
+                                        onclick="" 
+                                        data-rel="1" 
+                                        href="#"
+                                        )
+                                        i.fa.fa-heart(aria-hidden="true")
+                                      a.quick-view.hidden-sm-down(
+                                        data-link-action="quickview" 
+                                        href="#"
+                                        )
+                                        i.fa.fa-eye(aria-hidden="true")
+                          .item.col-md-12
+                            .product-miniature.js-product-miniature.item-one.first-item
+                              .row
+                                .col-md-4
+                                  .thumbnail-container.border
+                                    a(href="product-detail.html")
+                                      img.img-fluid.image-cover(
+                                        alt="img" 
+                                        src="img/product/13.jpg"
+                                        )
+                                      img.img-fluid.image-secondary(
+                                        alt="img" 
+                                        src="img/product/23.jpg"
+                                        )
+                                .col-md-8
+                                  .product-description
+                                    .product-groups
+                                      .product-title
+                                        a(href="product-detail.html") Nulla et justo non augue
+                                        span.info-stock
+                                          i.fa.fa-check-square-o(aria-hidden="true")
+                                          | In Stock
+                                      .rating
+                                        .star-content
+                                          .star
+                                          .star
+                                          .star
+                                          .star
+                                          .star
+                                      .product-group-price
+                                        .product-price-and-shipping
+                                          span.price £36.08
+                                      .discription
+                                        | Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam ultricies eget velit vitae bibendum. Cras condimentum libero
+                                        |   a lectus ultricies...
+                                    .product-buttons.d-flex
+                                      form.formAddToCart(
+                                        method="post" 
+                                        action="#"
+                                        )
+                                        a.add-to-cart(
+                                          data-button-action="add-to-cart" 
+                                          href="#"
+                                          )
+                                          i.fa.fa-shopping-cart(aria-hidden="true")
+                                          | Add to cart
+                                      a.addToWishlist(
+                                        onclick="" 
+                                        data-rel="1" 
+                                        href="#"
+                                        )
+                                        i.fa.fa-heart(aria-hidden="true")
+                                      a.quick-view.hidden-sm-down(
+                                        data-link-action="quickview" 
+                                        href="#"
+                                        )
+                                        i.fa.fa-eye(aria-hidden="true")
+                          .item.col-md-12
+                            .product-miniature.js-product-miniature.item-one.first-item
+                              .row
+                                .col-md-4
+                                  .thumbnail-container.border
+                                    a(href="product-detail.html")
+                                      img.img-fluid.image-cover(
+                                        alt="img" 
+                                        src="img/product/26.jpg"
+                                        )
+                                      img.img-fluid.image-secondary(
+                                        alt="img" 
+                                        src="img/product/11.jpg"
+                                        )
+                                .col-md-8
+                                  .product-description
+                                    .product-groups
+                                      .product-title
+                                        a(href="product-detail.html") Nulla et justo non augue
+                                        span.info-stock
+                                          i.fa.fa-check-square-o(aria-hidden="true")
+                                          | In Stock
+                                      .rating
+                                        .star-content
+                                          .star
+                                          .star
+                                          .star
+                                          .star
+                                          .star
+                                      .product-group-price
+                                        .product-price-and-shipping
+                                          span.price £66.08
+                                      .discription
+                                        | Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam ultricies eget velit vitae bibendum. Cras condimentum libero
+                                        |   a lectus ultricies...
+                                    .product-buttons.d-flex
+                                      form.formAddToCart(
+                                        method="post" 
+                                        action="#"
+                                        )
+                                        a.add-to-cart(
+                                          data-button-action="add-to-cart" 
+                                          href="#"
+                                          )
+                                          i.fa.fa-shopping-cart(aria-hidden="true")
+                                          | Add to cart
+                                      a.addToWishlist(
+                                        onclick="" 
+                                        data-rel="1" 
+                                        href="#"
+                                        )
+                                        i.fa.fa-heart(aria-hidden="true")
+                                      a.quick-view.hidden-sm-down(
+                                        data-link-action="quickview" 
+                                        href="#"
+                                        )
+                                        i.fa.fa-eye(aria-hidden="true")
+                          .item.col-md-12
+                            .product-miniature.js-product-miniature.item-one.first-item
+                              .row
+                                .col-md-4
+                                  .thumbnail-container.border
+                                    a(href="product-detail.html")
+                                      img.img-fluid.image-cover(
+                                        alt="img" 
+                                        src="img/product/8.jpg"
+                                        )
+                                      img.img-fluid.image-secondary(
+                                        alt="img" 
+                                        src="img/product/14.jpg"
+                                        )
+                                .col-md-8
+                                  .product-description
+                                    .product-groups
+                                      .product-title
+                                        a(href="product-detail.html") Nulla et justo non augue
+                                        span.info-stock
+                                          i.fa.fa-check-square-o(aria-hidden="true")
+                                          | In Stock
+                                      .rating
+                                        .star-content
+                                          .star
+                                          .star
+                                          .star
+                                          .star
+                                          .star
+                                      .product-group-price
+                                        .product-price-and-shipping
+                                          span.price £34.54
+                                      .discription
+                                        | Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam ultricies eget velit vitae bibendum. Cras condimentum libero
+                                        |   a lectus ultricies...
+                                    .product-buttons.d-flex
+                                      form.formAddToCart(
+                                        method="post" 
+                                        action="#"
+                                        )
+                                        a.add-to-cart(
+                                          data-button-action="add-to-cart" 
+                                          href="#"
+                                          )
+                                          i.fa.fa-shopping-cart(aria-hidden="true")
+                                          | Add to cart
+                                      a.addToWishlist(
+                                        onclick="" 
+                                        data-rel="1" 
+                                        href="#"
+                                        )
+                                        i.fa.fa-heart(aria-hidden="true")
+                                      a.quick-view.hidden-sm-down(
+                                        data-link-action="quickview" 
+                                        href="#"
+                                        )
+                                        i.fa.fa-eye(aria-hidden="true")
+                          .item.col-md-12
+                            .product-miniature.js-product-miniature.item-one.first-item
+                              .row
+                                .col-md-4
+                                  .thumbnail-container.border
+                                    a(href="product-detail.html")
+                                      img.img-fluid.image-cover(
+                                        alt="img" 
+                                        src="img/product/11.jpg"
+                                        )
+                                      img.img-fluid.image-secondary(
+                                        alt="img" 
+                                        src="img/product/12.jpg"
+                                        )
+                                .col-md-8
+                                  .product-description
+                                    .product-groups
+                                      .product-title
+                                        a(href="product-detail.html") Nulla et justo non augue
+                                        span.info-stock
+                                          i.fa.fa-check-square-o(aria-hidden="true")
+                                          | In Stock
+                                      .rating
+                                        .star-content
+                                          .star
+                                          .star
+                                          .star
+                                          .star
+                                          .star
+                                      .product-group-price
+                                        .product-price-and-shipping
+                                          span.price £21.08
+                                      .discription
+                                        | Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam ultricies eget velit vitae bibendum. Cras condimentum libero
+                                        |   a lectus ultricies...
+                                    .product-buttons.d-flex
+                                      form.formAddToCart(
+                                        method="post" 
+                                        action="#"
+                                        )
+                                        a.add-to-cart(
+                                          data-button-action="add-to-cart" 
+                                          href="#"
+                                          )
+                                          i.fa.fa-shopping-cart(aria-hidden="true")
+                                          | Add to cart
+                                      a.addToWishlist(
+                                        onclick="" 
+                                        data-rel="1" 
+                                        href="#"
+                                        )
+                                        i.fa.fa-heart(aria-hidden="true")
+                                      a.quick-view.hidden-sm-down(
+                                        data-link-action="quickview" 
+                                        href="#"
+                                        )
+                                        i.fa.fa-eye(aria-hidden="true")
+                          .item.col-md-12
+                            .product-miniature.js-product-miniature.item-one.first-item
+                              .row
+                                .col-md-4
+                                  .thumbnail-container.border
+                                    a(href="product-detail.html")
+                                      img.img-fluid.image-cover(
+                                        alt="img" 
+                                        src="img/product/13.jpg"
+                                        )
+                                      img.img-fluid.image-secondary(
+                                        alt="img" 
+                                        src="img/product/23.jpg"
+                                        )
+                                .col-md-8
+                                  .product-description
+                                    .product-groups
+                                      .product-title
+                                        a(href="product-detail.html") Nulla et justo non augue
+                                        span.info-stock
+                                          i.fa.fa-check-square-o(aria-hidden="true")
+                                          | In Stock
+                                      .rating
+                                        .star-content
+                                          .star
+                                          .star
+                                          .star
+                                          .star
+                                          .star
+                                      .product-group-price
+                                        .product-price-and-shipping
+                                          span.price £36.08
+                                      .discription
+                                        | Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam ultricies eget velit vitae bibendum. Cras condimentum libero
+                                        |   a lectus ultricies...
+                                    .product-buttons.d-flex
+                                      form.formAddToCart(
+                                        method="post" 
+                                        action="#"
+                                        )
+                                        a.add-to-cart(
+                                          data-button-action="add-to-cart" 
+                                          href="#"
+                                          )
+                                          i.fa.fa-shopping-cart(aria-hidden="true")
+                                          | Add to cart
+                                      a.addToWishlist(
+                                        onclick="" 
+                                        data-rel="1" 
+                                        href="#"
+                                        )
+                                        i.fa.fa-heart(aria-hidden="true")
+                                      a.quick-view.hidden-sm-down(
+                                        data-link-action="quickview" 
+                                        href="#"
+                                        )
+                                        i.fa.fa-eye(aria-hidden="true")
+                          .item.col-md-12
+                            .product-miniature.js-product-miniature.item-one.first-item
+                              .row
+                                .col-md-4
+                                  .thumbnail-container.border
+                                    a(href="product-detail.html")
+                                      img.img-fluid.image-cover(
+                                        alt="img" 
+                                        src="img/product/26.jpg"
+                                        )
+                                      img.img-fluid.image-secondary(
+                                        alt="img" 
+                                        src="img/product/11.jpg"
+                                        )
+                                .col-md-8
+                                  .product-description
+                                    .product-groups
+                                      .product-title
+                                        a(href="#") Nulla et justo non augue
+                                        span.info-stock
+                                          i.fa.fa-check-square-o(aria-hidden="true")
+                                          | In Stock
+                                      .rating
+                                        .star-content
+                                          .star
+                                          .star
+                                          .star
+                                          .star
+                                          .star
+                                      .product-group-price
+                                        .product-price-and-shipping
+                                          span.price £66.08
+                                      .discription
+                                        | Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam ultricies eget velit vitae bibendum. Cras condimentum libero
+                                        |   a lectus ultricies...
+                                    .product-buttons.d-flex
+                                      form.formAddToCart(
+                                        method="post" 
+                                        action="#"
+                                        )
+                                        a.add-to-cart(
+                                          data-button-action="add-to-cart" 
+                                          href="#"
+                                          )
+                                          i.fa.fa-shopping-cart(aria-hidden="true")
+                                          | Add to cart
+                                      a.addToWishlist(
+                                        onclick="" 
+                                        data-rel="1" 
+                                        href="#"
+                                        )
+                                        i.fa.fa-heart(aria-hidden="true")
+                                      a.quick-view.hidden-sm-down(
+                                        data-link-action="quickview" 
+                                        href="#"
+                                        )
+                                        i.fa.fa-eye(aria-hidden="true")
+                    // pagination
+                    .pagination
+                      .js-product-list-top
+                        .d-flex.justify-content-around.row
+                          .showing.col.col-xs-12
+                            span SHOWING 1-3 OF 3 ITEM(S)
+                          .page-list.col.col-xs-12
+                            ul
+                              li
+                                a.previous.disabled.js-search-link(
+                                  href="#" 
+                                  rel="prev"
+                                  ) Previous
+                              li.current.active
+                                a.disabled.js-search-link(
+                                  href="#" 
+                                  rel="nofollow"
+                                  ) 1
+                              li
+                                a.disabled.js-search-link(
+                                  href="#" 
+                                  rel="nofollow"
+                                  ) 2
+                              li
+                                a.disabled.js-search-link(
+                                  href="#" 
+                                  rel="nofollow"
+                                  ) 3
+                              li
+                                a.next.disabled.js-search-link(
+                                  href="#" 
+                                  rel="next"
+                                  ) Next
+                  // end col-md-9-1
+
+  script.
+    document.getElementById('sortBy').addEventListener('change', function () {
+      const sortValue = this.value;
+      if (!sortValue) return;
+
+      const url = new URL(window.location.href);
+      url.searchParams.set('sort', sortValue);
+
+      window.location.href = url.toString();
+    });
+
+ 
+

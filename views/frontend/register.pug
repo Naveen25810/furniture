@@ -1,0 +1,50 @@
+extends layouts/app
+block vars
+    - var bodyId = '';
+    - var bodyClass = 'user-register blog'
+block content
+    style. 
+        .error-message{
+            color : red;
+        }
+    
+    #wrapper-site
+    .container
+        .row
+        #content-wrapper.col-xs-12.col-sm-12.col-md-12.col-lg-12.onecol
+            #main
+            #content.page-content
+                .register-form.text-center
+                h1.text-center.title-page Create Account
+                form#customer-form.js-customer-form(action='/register' method='post')
+                    div
+                        .form-group
+                            div
+                            input.form-control(name='first_name' type='text' placeholder='First name' value = old.first_name)
+                            if(errors.first_name)
+                                small.form-text.error-message= errors.first_name
+                        .form-group
+                            div
+                            input.form-control(name='last_name' type='text' placeholder='Last name' value = old.last_name)
+                            if(errors.last_name)
+                                small.form-text.error-message= errors.last_name
+                        .form-group
+                            div
+                            input.form-control(name='email' type='email' placeholder='Email' value= old.email)
+                            if(errors.email)
+                                small.form-text.error-message= errors.email
+                        .form-group
+                            div
+                            .input-group.js-parent-focus
+                            input.form-control.js-child-focus.js-visible-password(name='password' type='password' placeholder='Password')
+                            if(errors.password)
+                                small.form-text.error-message= errors.password
+                        .form-group
+                            div
+                            .input-group.js-parent-focus
+                            input.form-control.js-child-focus.js-visible-password(name='confirm_password' type='password' placeholder='Confirm Password')
+                            if(errors.confirm_password)
+                                small.form-text.error-message= errors.confirm_password
+                    .clearfix
+                        div
+                            button.btn.btn-primary(data-link-action='sign-in' type='submit') Create Account

@@ -1,0 +1,42 @@
+  // Side Bar 
+.sidebar(data-background-color='dark')
+    .sidebar-logo
+      // Logo Header
+      .logo-header(data-background-color='dark')
+        a.logo(href='index.html')
+          img.navbar-brand(src='/admin/assets/img/kaiadmin/logo_light.svg' alt='navbar brand' height='20')
+        .nav-toggle
+          button.btn.btn-toggle.toggle-sidebar
+            i.gg-menu-right
+          button.btn.btn-toggle.sidenav-toggler
+            i.gg-menu-left
+        button.topbar-toggler.more
+          i.gg-more-vertical-alt
+      // End Logo Header
+    .sidebar-wrapper.scrollbar.scrollbar-inner
+      .sidebar-content
+        ul.nav.nav-secondary
+          li.nav-item.active
+            a.collapsed(data-bs-toggle='collapse' href='#dashboard' aria-expanded='false')
+              i.fas.fa-home
+              p Dashboard
+              span.caret
+            #dashboard.collapse
+              ul.nav.nav-collapse
+                li
+                  a(href='../demo1/index.html')
+                    span.sub-item Dashboard 1
+          li.nav-item
+            a(href='/admin/category')
+              i.fas.fa-file
+              p Categories
+          li.nav-item
+            a(href='/admin/brands')
+              i.fas.fa-file
+              p Brands
+            // End Sidebar
+          li.nav-item
+            a(href='/admin/products')
+              i.fas.fa-file
+              p Products
+            // End Sidebar
